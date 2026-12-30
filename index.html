@@ -1,0 +1,3997 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С новым 2027 годом Красной Огненной Козы</title>
+<style>
+  :root {
+    /* Палитра 2027 — Год Красной Огненной Козы (светлая праздничная ТВ-тема) */
+    --bg-ivory: #FFF8EE;
+    --bg-champagne: #F8E5CA;
+    --bg-blush: #F6CBC2;
+    --bg-amber: #FCE2BA;
+
+    --crimson: #B71C2C;
+    --crimson-deep: #8A111F;
+    --crimson-bright: #D92B3A;
+    --fire-orange: #E66424;
+
+    --gold: #D99B16;
+    --gold-bright: #F5C542;
+    --gold-soft: #FFE494;
+    --gold-border: rgba(217, 155, 22, 0.45);
+
+    --pine: #1F6B4E;
+    --pine-bright: #2B8A65;
+
+    --ink: #2C0B10;
+    --ink-muted: #66343B;
+    --ink-dim: #8D5C62;
+    --white-warm: #FFFDF8;
+
+    --danger: #C92A37;
+    --success: #1E7E52;
+
+    --card-bg: rgba(255, 252, 248, 0.42);
+    --card-bg-strong: rgba(255, 251, 245, 0.50);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-sheen: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(183, 28, 44, 0.08);
+    --glass-blur: blur(22px) saturate(170%);
+    --border: rgba(183, 28, 44, 0.22);
+    --shadow: 0 14px 38px rgba(120, 24, 34, 0.14), var(--glass-sheen);
+    --shadow-strong: 0 22px 54px rgba(105, 18, 28, 0.20), var(--glass-sheen);
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --font-main: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-hand: "Segoe Script", "Lucida Handwriting", "Bradley Hand", "Brush Script MT", cursive;
+    --topbar-h: 74px;
+    --sidebar-w: 272px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 760px at 14% 12%, rgba(255, 255, 255, 0.90), transparent 62%),
+      radial-gradient(960px 680px at 88% 82%, rgba(217, 43, 58, 0.20), transparent 60%),
+      radial-gradient(800px 560px at 78% 18%, rgba(245, 197, 66, 0.26), transparent 60%),
+      radial-gradient(760px 520px at 22% 88%, rgba(230, 100, 36, 0.16), transparent 62%),
+      linear-gradient(135deg, var(--bg-ivory) 0%, var(--bg-champagne) 48%, var(--bg-blush) 100%);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input, textarea, select {
+    user-select: text;
+    font-family: inherit;
+  }
+
+  /* ===== DECORATIVE 2027 FIRE GOAT BACKGROUND ===== */
+  .goat-bg {
+    position: fixed;
+    right: -1vw;
+    bottom: -2vh;
+    width: min(64vw, 880px);
+    height: auto;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.36;
+    filter: drop-shadow(0 0 38px rgba(217, 43, 58, 0.26));
+    transform-origin: bottom right;
+  }
+
+  .goat-bg-left {
+    position: fixed;
+    left: -50px;
+    top: 86px;
+    width: 340px;
+    height: 340px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.28;
+  }
+
+  #snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  #snowCanvas.hidden {
+    opacity: 0;
+  }
+
+  /* ===== FIREWORKS CANVAS ===== */
+  #fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.4s ease;
+  }
+
+  /* ===== SCANLINE TV OVERLAY ===== */
+  #scanlineOverlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.06) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.015),
+      rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 4px, 3px 100%;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+  }
+
+  #flashOverlay {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.12s ease-out;
+  }
+
+  #flashOverlay.active {
+    opacity: 0.96;
+  }
+
+  /* ===== TOP BAR (FESTIVE CRIMSON TV HEADER) ===== */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--topbar-h);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 22px;
+    background: linear-gradient(90deg, rgba(126, 16, 28, 0.80) 0%, rgba(183, 28, 44, 0.78) 50%, rgba(142, 20, 34, 0.82) 100%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 2px solid rgba(255, 224, 130, 0.85);
+    box-shadow: 0 8px 30px rgba(95, 14, 24, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    color: var(--white-warm);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .brand-goat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.55));
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.16;
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--white-warm);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .brand-title .yr {
+    color: var(--gold-soft);
+    font-weight: 900;
+  }
+
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #FFE494;
+    box-shadow: 0 0 10px #FFE494;
+    animation: pulseLive 1.4s ease-in-out infinite;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-soft);
+  }
+
+  @keyframes pulseLive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  .top-clock {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 18px;
+    margin-left: auto;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 228, 148, 0.48);
+    flex-shrink: 0;
+    font-family: var(--font-hand);
+  }
+
+  .top-clock-now {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+
+  .top-clock-sep {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 228, 148, 0.55);
+  }
+
+  .top-clock-cd {
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-soft);
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.44);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(120, 24, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(183, 28, 44, 0.45);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(183, 28, 44, 0.14), inset 0 1px 0 #FFFFFF;
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* Topbar light-on-red button styling */
+  .topbar .btn {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 228, 148, 0.38);
+    color: #FFFDF8;
+  }
+
+  .topbar .btn:hover {
+    background: rgba(255, 255, 255, 0.26);
+    border-color: var(--gold-bright);
+    box-shadow: none;
+  }
+
+  .topbar .btn.active-toggle {
+    background: rgba(245, 197, 66, 0.28);
+    border-color: var(--gold-bright);
+    color: var(--gold-soft);
+  }
+
+  .topbar .btn.muted-toggle {
+    opacity: 0.58;
+  }
+
+  .topbar .score-trigger {
+    background: rgba(245, 197, 66, 0.22);
+    border-color: var(--gold-bright);
+    color: #FFF6D6;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-bright) 0%, #DF9B12 100%) !important;
+    color: #360B10 !important;
+    border-color: #B87B06 !important;
+    box-shadow: 0 6px 18px rgba(217, 155, 22, 0.32);
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #FFD66B 0%, #EBA61D 100%) !important;
+    border-color: #9A6400 !important;
+  }
+
+  .btn-crimson, .btn-burgundy {
+    background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson-deep) 100%) !important;
+    border-color: rgba(138, 17, 31, 0.65) !important;
+    color: #FFFDF8 !important;
+    box-shadow: 0 6px 18px rgba(183, 28, 44, 0.28);
+  }
+
+  .btn-crimson:hover, .btn-burgundy:hover {
+    background: linear-gradient(135deg, #E63946 0%, #A31624 100%) !important;
+  }
+
+  .btn-pine {
+    background: linear-gradient(135deg, var(--pine-bright) 0%, var(--pine) 100%) !important;
+    border-color: rgba(20, 82, 58, 0.6) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 5px 16px rgba(31, 107, 78, 0.24);
+  }
+
+  .btn-pine:hover {
+    background: linear-gradient(135deg, #329C73 0%, #1B5E44 100%) !important;
+  }
+
+  .btn-danger {
+    background: rgba(201, 42, 55, 0.12);
+    border-color: rgba(201, 42, 55, 0.45);
+    color: #9E1420;
+  }
+
+  .btn-danger:hover {
+    background: rgba(201, 42, 55, 0.22);
+    border-color: var(--danger);
+  }
+
+  .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+  .btn-lg { padding: 15px 28px; font-size: 20px; border-radius: 15px; }
+  .btn-xl { padding: 20px 38px; font-size: 26px; border-radius: 18px; letter-spacing: 0.03em; }
+  .btn-icon { padding: 9px 12px; min-width: 44px; }
+
+  /* ===== PERSISTENT SIDE SCOREBOARD (LIQUID GLASS) ===== */
+  .score-drawer {
+    position: fixed;
+    top: var(--topbar-h);
+    right: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    overflow-y: auto;
+    z-index: 90;
+    background: linear-gradient(180deg, rgba(255, 252, 248, 0.48), rgba(255, 238, 226, 0.34));
+    border-left: 1.5px solid rgba(255, 255, 255, 0.78);
+    padding: 16px 14px 20px;
+    box-shadow: -8px 0 32px rgba(105, 18, 28, 0.12), inset 1px 0 0 rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    color: var(--ink);
+  }
+
+  .score-drawer.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .score-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .score-drawer-head h3 {
+    font-size: 20px;
+    color: var(--crimson-deep);
+  }
+
+  .team-row {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(183, 28, 44, 0.16);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .team-row.leader {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #FFF7DC, #FFEFD0);
+    box-shadow: 0 4px 14px rgba(217, 155, 22, 0.22);
+  }
+
+  .team-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .team-name-input {
+    flex: 1;
+    min-width: 0;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(183, 28, 44, 0.22);
+    border-radius: 9px;
+    padding: 7px 10px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .team-name-input:focus {
+    outline: none;
+    border-color: var(--crimson);
+  }
+
+  .team-score-val {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--crimson);
+    font-variant-numeric: tabular-nums;
+    min-width: 58px;
+    text-align: right;
+  }
+
+  .team-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .team-controls .btn {
+    flex: 1;
+    padding: 7px 8px;
+    font-size: 15px;
+  }
+
+  .team-del {
+    flex: 0 0 auto !important;
+    padding: 7px 10px !important;
+  }
+
+  /* ===== MAIN STAGE ===== */
+  .stage {
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: var(--sidebar-w);
+    bottom: 0;
+    z-index: 5;
+    overflow-y: auto;
+    padding: 22px 26px 32px;
+    scroll-behavior: smooth;
+  }
+
+  .screen {
+    display: none;
+    max-width: 1680px;
+    margin: 0 auto;
+    min-height: 100%;
+    animation: screenIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ===== MENU SCREEN ===== */
+  .menu-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .menu-title-block h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 3.2vw, 52px);
+    color: var(--ink);
+    line-height: 1.08;
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.8);
+  }
+
+  .menu-title-block h1 span {
+    color: var(--crimson);
+  }
+
+  .menu-subtitle {
+    margin-top: 8px;
+    font-size: clamp(16px, 1.3vw, 22px);
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .menu-zodiac-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(183, 28, 44, 0.12), rgba(230, 100, 36, 0.14));
+    border: 1.5px solid rgba(183, 28, 44, 0.28);
+    color: var(--crimson-deep);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .menu-progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card-bg-strong);
+    border: 1.5px solid var(--gold-border);
+    padding: 12px 20px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .menu-progress-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--crimson);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-progress-lbl {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    flex: 1;
+  }
+
+  @media (max-width: 1450px) { .games-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1120px) { .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px)  { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .game-card {
+    position: relative;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.54), rgba(255, 240, 230, 0.32));
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 24px;
+    padding: 20px 18px 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 215px;
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    overflow: hidden;
+  }
+
+  .game-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, transparent 40%),
+      radial-gradient(280px 150px at 92% 0%, rgba(245, 197, 66, 0.24), transparent 72%);
+    pointer-events: none;
+  }
+
+  .game-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 20px 44px rgba(145, 22, 34, 0.20), 0 0 0 1.5px rgba(217, 43, 58, 0.35), var(--glass-sheen);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 242, 232, 0.52));
+  }
+
+  .game-card.played {
+    border-color: rgba(31, 107, 78, 0.55);
+    background: linear-gradient(150deg, rgba(235, 255, 244, 0.56), rgba(215, 247, 232, 0.38));
+  }
+
+  .game-card.played::after {
+    content: "✓ СЫГРАНО";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FFFFFF;
+    background: var(--pine);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
+  .game-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .game-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--crimson-bright), var(--crimson-deep));
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(183, 28, 44, 0.28);
+  }
+
+  .game-emoji { font-size: 30px; }
+
+  .game-card h2 {
+    font-size: clamp(19px, 1.38vw, 24px);
+    line-height: 1.18;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .game-card p {
+    font-size: 14.5px;
+    line-height: 1.38;
+    color: var(--ink-muted);
+  }
+
+  .game-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(183, 28, 44, 0.08);
+    color: var(--crimson-deep);
+    border: 1px solid rgba(183, 28, 44, 0.18);
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1.5px solid rgba(183, 28, 44, 0.18);
+    flex-wrap: wrap;
+  }
+
+  .hotkeys-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .kbd {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(183, 28, 44, 0.30);
+    color: var(--crimson-deep);
+    font-weight: 800;
+    font-size: 13px;
+    margin-right: 4px;
+    box-shadow: 0 2px 0 rgba(183, 28, 44, 0.15);
+  }
+
+  /* ===== PAUSE / SCREENSAVER SCREEN ===== */
+  .pause-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .pause-clock-panel {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.50), rgba(255, 236, 224, 0.34));
+    border: 1.5px solid rgba(255, 255, 255, 0.82);
+    border-radius: 26px;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    box-shadow: var(--shadow-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+
+  .pause-label {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+
+  .pause-big-clock {
+    font-size: clamp(46px, 4.6vw, 72px);
+    font-weight: 700;
+    font-family: var(--font-hand);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .pause-countdown-box {
+    width: 100%;
+    padding: 18px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-deep));
+    border: 2px solid var(--gold-bright);
+    box-shadow: 0 10px 26px rgba(183, 28, 44, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .pause-countdown-title {
+    font-size: clamp(16px, 1.35vw, 22px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .pause-countdown-val {
+    font-size: clamp(32px, 3vw, 52px);
+    font-weight: 700;
+    font-family: var(--font-hand);
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .pause-fun-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+  }
+
+  @media (max-width: 1180px) { .pause-fun-row { grid-template-columns: 1fr; } }
+
+  .fun-card {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.50), rgba(255, 244, 235, 0.34));
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 26px;
+    padding: 26px 30px;
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .fun-card.news-card {
+    flex: 0 0 auto;
+    min-height: 200px;
+    border-color: var(--gold-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fun-card.news-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 7px;
+    background: linear-gradient(180deg, var(--crimson), var(--fire-orange), var(--gold-bright));
+  }
+
+  .fun-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .fun-kicker {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .news-text {
+    font-size: clamp(24px, 2.3vw, 38px);
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+
+  .fun-progress {
+    height: 6px;
+    background: rgba(183, 28, 44, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .fun-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--crimson), var(--fire-orange), var(--gold-bright));
+    transition: width 0.25s linear;
+  }
+
+  .pause-fun-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    flex: 1;
+  }
+
+  @media (max-width: 900px) { .pause-fun-row { grid-template-columns: 1fr; } }
+
+  .mini-fun-text {
+    font-size: clamp(19px, 1.55vw, 26px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* ===== GENERIC GAME SHELL ===== */
+  .game-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .game-header-left { display: flex; flex-direction: column; gap: 6px; }
+
+  .game-kicker {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+
+  .game-title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 2.7vw, 44px);
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .game-rules {
+    font-size: clamp(15px, 1.15vw, 19px);
+    color: var(--ink-muted);
+    max-width: 950px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .game-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1.5px solid rgba(255, 255, 255, 0.76);
+    border-radius: 16px;
+    padding: 5px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 6px 18px rgba(120, 24, 34, 0.08), var(--glass-sheen);
+  }
+
+  .mode-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .mode-tab:hover {
+    color: var(--crimson-deep);
+    background: rgba(183, 28, 44, 0.08);
+  }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, var(--crimson-bright), var(--crimson-deep));
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(183, 28, 44, 0.25);
+  }
+
+  .game-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tv-card {
+    flex: 1;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.50), rgba(255, 240, 232, 0.30));
+    border: 1.5px solid rgba(255, 255, 255, 0.80);
+    border-radius: 30px;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+    box-shadow: var(--shadow-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: relative;
+    min-height: 360px;
+  }
+
+  .card-counter {
+    position: absolute;
+    top: 20px;
+    left: 26px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--crimson-deep);
+    background: rgba(245, 197, 66, 0.26);
+    border: 1.5px solid var(--gold);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .card-badge-right {
+    position: absolute;
+    top: 20px;
+    right: 26px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--crimson);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  .card-main-text {
+    font-size: clamp(34px, 4vw, 66px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+    max-width: 1200px;
+  }
+
+  .card-main-text.quote {
+    font-size: clamp(24px, 2.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.38;
+  }
+
+  .card-sub-text {
+    font-size: clamp(19px, 1.7vw, 28px);
+    color: var(--ink-muted);
+    max-width: 1000px;
+    line-height: 1.38;
+    font-weight: 600;
+  }
+
+  .answer-box {
+    width: 100%;
+    max-width: 1080px;
+    padding: 20px 28px;
+    border-radius: 18px;
+    background: #E8F8EF;
+    border: 2px solid var(--pine);
+    color: #0E442F;
+    font-size: clamp(22px, 2.1vw, 34px);
+    font-weight: 800;
+    line-height: 1.32;
+    animation: popIn 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+
+  .answer-box.hidden { display: none; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .game-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(255, 252, 248, 0.44);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 22px;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .timer-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFF6E3;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 6px 14px;
+  }
+
+  .timer-val {
+    font-size: 30px;
+    font-weight: 700;
+    font-family: var(--font-hand);
+    font-variant-numeric: tabular-nums;
+    color: var(--crimson-deep);
+    min-width: 82px;
+    text-align: center;
+  }
+
+  .timer-val.urgent {
+    color: var(--danger);
+    animation: pulseLive 0.6s ease-in-out infinite;
+  }
+
+  /* ===== COURTROOM CLUES (GAME 2) ===== */
+  .court-banner {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(183, 28, 44, 0.11);
+    border: 1.5px solid rgba(183, 28, 44, 0.32);
+    color: var(--crimson-deep);
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .clues-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 1000px) { .clues-grid { grid-template-columns: 1fr; } }
+
+  .clue-slot {
+    min-height: 126px;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    border: 2px dashed rgba(183, 28, 44, 0.28);
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ink-dim);
+    font-size: 17px;
+  }
+
+  .clue-slot.revealed {
+    border-style: solid;
+    border-color: var(--crimson);
+    background: linear-gradient(155deg, #FFF3E0, #FFE2DC);
+    color: var(--ink);
+    animation: popIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    box-shadow: 0 8px 22px rgba(183, 28, 44, 0.18);
+  }
+
+  .clue-slot-lbl {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+
+  .clue-slot-text {
+    font-size: clamp(19px, 1.45vw, 24px);
+    font-weight: 800;
+    line-height: 1.28;
+  }
+
+  /* ===== IMAGE DROP / MACRO ZOOM (GAME 6 & 8) ===== */
+  .media-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    flex: 1;
+    min-height: 400px;
+  }
+
+  @media (max-width: 1100px) { .media-split { grid-template-columns: 1fr; } }
+
+  .drop-zone {
+    position: relative;
+    border: 2px dashed rgba(255, 255, 255, 0.85);
+    border-radius: 26px;
+    background: rgba(255, 253, 248, 0.36);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 360px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .drop-zone.dragover {
+    border-color: var(--crimson);
+    background: #FFF0EC;
+  }
+
+  .drop-zone img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+    transform-origin: center center;
+  }
+
+  .drop-placeholder {
+    padding: 32px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink-muted);
+    font-size: 20px;
+  }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #FFF5E6;
+    border-radius: 14px;
+    border: 1.5px solid var(--gold-border);
+    flex-wrap: wrap;
+    color: var(--ink);
+  }
+
+  .zoom-controls input[type="range"] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--crimson);
+  }
+
+  .thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+
+  .thumb-item {
+    width: 66px; height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  .thumb-item.active { border-color: var(--crimson); opacity: 1; }
+
+  /* ===== DRONE CODE WORDS (GAME 7) ===== */
+  .drone-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1260px;
+  }
+
+  @media (max-width: 820px) { .drone-grid { grid-template-columns: 1fr; } }
+
+  .drone-word-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 240, 230, 0.34));
+    border: 1.5px solid rgba(255, 255, 255, 0.80);
+    border-radius: 24px;
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow);
+  }
+
+  .drone-cmd {
+    font-size: clamp(24px, 2.1vw, 34px);
+    font-weight: 800;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .drone-arrow { color: var(--gold); font-size: 28px; }
+
+  .drone-code {
+    font-size: clamp(30px, 2.9vw, 48px);
+    font-weight: 900;
+    color: var(--crimson);
+    text-align: right;
+  }
+
+  .forbidden-bar {
+    width: 100%;
+    max-width: 1260px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #B71C2C, #D92B3A);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(183, 28, 44, 0.25);
+  }
+
+  /* ===== CATCH 20.27 & CUP (GAMES 9 & 10) ===== */
+  .catch-stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1100px) { .catch-stage { grid-template-columns: 1fr; } }
+
+  .catch-display {
+    font-size: clamp(74px, 9.2vw, 152px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--crimson);
+    line-height: 1;
+  }
+
+  .catch-mystery { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  .mystery-orb {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 5px solid var(--crimson);
+    background: radial-gradient(circle, #FFF0C8, #FAD3CB);
+    color: var(--crimson-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 62px;
+    font-weight: 900;
+    animation: orbPulse 1.1s ease-in-out infinite;
+    box-shadow: 0 0 38px rgba(217, 43, 58, 0.28);
+  }
+
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.82; }
+  }
+
+  .result-banner {
+    padding: 18px 28px;
+    border-radius: 18px;
+    background: #FFF2DE;
+    border: 2px solid var(--gold);
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .result-banner.jackpot {
+    background: #E2F8EC;
+    border-color: var(--pine);
+    color: #0F4730;
+  }
+
+  .board-panel {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.50), rgba(255, 242, 232, 0.34));
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 26px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-strong);
+    max-height: 620px;
+    overflow-y: auto;
+  }
+
+  .board-panel h3 {
+    font-size: 24px;
+    color: var(--crimson-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .board-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .board-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(183, 28, 44, 0.14);
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  .board-item.top1 {
+    background: linear-gradient(135deg, #FFF5CF, #FFE5CC);
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(217, 155, 22, 0.24);
+  }
+
+  .board-rank { font-weight: 900; color: var(--crimson); min-width: 34px; }
+  .board-name { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board-val { font-weight: 900; font-variant-numeric: tabular-nums; color: var(--crimson-deep); }
+  .board-diff { font-size: 15px; color: var(--ink-muted); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  .inline-form { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 680px; }
+
+  .tv-input {
+    flex: 1;
+    min-width: 160px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 2px solid rgba(183, 28, 44, 0.28);
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .tv-input:focus { outline: none; border-color: var(--crimson); }
+
+  /* ===== PHOTO COUNTDOWN OVERLAY (GAME 8 — 1 MINUTE) ===== */
+  .photo-countdown {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: radial-gradient(circle at center, rgba(160, 20, 34, 0.94), rgba(65, 8, 16, 0.96));
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .photo-countdown.active { display: flex; }
+
+  .photo-countdown-sub {
+    font-size: clamp(24px, 2.8vw, 42px);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+  }
+
+  .photo-countdown-num {
+    font-size: clamp(110px, 21vw, 250px);
+    font-weight: 900;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 60px rgba(245, 197, 66, 0.55);
+    line-height: 1;
+  }
+
+  .photo-countdown-num.final3 {
+    color: var(--gold-bright);
+    animation: popIn 0.25s ease;
+  }
+
+  .photo-countdown-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  /* ===== TOAST & MODAL ===== */
+  #toastBox {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: #8A111F;
+    border: 2px solid var(--gold-bright);
+    color: #FFFFFF;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 12px 34px rgba(80, 10, 18, 0.38);
+    animation: popIn 0.22s ease;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: rgba(65, 10, 18, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: rgba(255, 251, 245, 0.72);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border-radius: 26px;
+    padding: 28px 32px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: var(--shadow-strong);
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .modal-card h3 { font-size: 26px; color: var(--crimson); margin-bottom: 12px; }
+  .modal-card p { font-size: 18px; color: var(--ink-muted); line-height: 1.45; margin-bottom: 22px; }
+  .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  .disq-flash { animation: shakeRed 0.45s ease; }
+
+  @keyframes shakeRed {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+  }
+  .pause-fun-row .mini-fun-text{margin:auto 0}
+</style>
+<style>
+/* ===== Новые кнопки ===== */
+.btn,.mode-tab{position:relative;overflow:hidden;isolation:isolate;border:0!important;border-radius:999px!important;font-weight:700;letter-spacing:.01em;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background-color .2s,filter .2s!important}
+.btn{background:#fff;color:#360B10;box-shadow:0 1px 2px rgba(54,11,16,.10),0 4px 14px rgba(54,11,16,.10),inset 0 0 0 1px rgba(54,11,16,.08)}
+.btn:hover,.btn:focus-visible{background:#fff;transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(54,11,16,.18),inset 0 0 0 1px rgba(54,11,16,.08)}
+.btn-gold{background:#F5BE3C!important;color:#360B10!important}
+.btn-crimson,.btn-burgundy{background:#B3192B!important;color:#fff!important}
+.btn-pine{background:#1F7454!important;color:#fff!important}
+.btn-danger{background:#FCE9EB;color:#A31624}
+.btn-danger:hover{background:#F9D5D9}
+.btn-gold:hover,.btn-crimson:hover,.btn-burgundy:hover,.btn-pine:hover{filter:brightness(1.08)}
+.topbar .btn{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.topbar .btn:hover{background:rgba(255,255,255,.28)}
+.mode-tab:not(.active):hover{background:rgba(179,25,43,.08)!important}
+.mode-tab.active{background:#B3192B!important;color:#fff!important;box-shadow:0 6px 16px rgba(179,25,43,.30)!important}
+.btn:active,.mode-tab:active{transform:scale(.94)!important;transition-duration:.08s!important}
+.btn:focus-visible,.mode-tab:focus-visible{outline:4px solid #F5BE3C;outline-offset:3px}
+.ripple{position:absolute;z-index:-1;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;animation:ripple .55s ease-out forwards}
+@keyframes ripple{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn,.mode-tab{transition:none!important}.ripple{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== DECORATIVE BACKGROUND: 2027 RED FIRE GOAT (inline SVG, offline) ===== -->
+<svg class="goat-bg" viewBox="0 0 640 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="fireGoatGrad" x1="120" y1="80" x2="540" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E66424"/>
+      <stop offset="45%" stop-color="#D92B3A"/>
+      <stop offset="100%" stop-color="#8A111F"/>
+    </linearGradient>
+    <linearGradient id="goatHornGrad" x1="250" y1="40" x2="480" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5C542"/>
+      <stop offset="100%" stop-color="#D97716"/>
+    </linearGradient>
+  </defs>
+  <!-- Golden festive halo sun behind the Fire Goat -->
+  <circle cx="350" cy="300" r="245" fill="url(#goatHornGrad)" fill-opacity="0.16"/>
+  <circle cx="350" cy="300" r="205" stroke="#D99B16" stroke-width="2.5" stroke-dasharray="10 10" stroke-opacity="0.5"/>
+  <!-- Stylized Fire Flames Aura -->
+  <path d="M510 190 C540 150, 585 155, 570 205 C605 188, 628 228, 595 268 C620 278, 616 322, 576 340" stroke="#E66424" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+  <path d="M125 220 C88 210, 76 250, 108 282 C72 292, 68 336, 104 358" stroke="#D99B16" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+  <!-- Sweeping Golden Horns -->
+  <path d="M312 186 C322 108, 405 62, 488 84 C432 95, 382 132, 355 198 Z" fill="url(#goatHornGrad)"/>
+  <path d="M276 184 C272 114, 336 68, 412 72 C368 88, 326 126, 304 190 Z" fill="#C97B12" opacity="0.88"/>
+  <!-- Ear -->
+  <path d="M342 216 C378 202, 418 216, 424 238 C394 246, 360 242, 342 216 Z" fill="#A01626"/>
+  <!-- Head, Neck & Flowing Goat Body Silhouette -->
+  <path d="
+    M254 202
+    C274 176, 324 176, 356 202
+    C374 218, 388 258, 398 308
+    C426 296, 466 300, 498 320
+    C536 344, 558 386, 560 448
+    C562 496, 548 548, 536 592
+    L484 592
+    C488 532, 486 488, 462 460
+    C436 482, 392 492, 344 486
+    C332 522, 326 558, 324 592
+    L268 592
+    C264 532, 266 476, 276 426
+    C242 406, 224 374, 214 338
+    C198 320, 174 304, 154 282
+    C146 272, 150 256, 164 248
+    C188 234, 222 222, 254 202 Z"
+    fill="url(#fireGoatGrad)"/>
+  <!-- Classic Beard -->
+  <path d="M188 292 C192 326, 214 352, 226 376 C210 356, 178 338, 176 298 Z" fill="#F5C542" opacity="0.9"/>
+  <!-- Ornate Eye & Collar Swirl -->
+  <path d="M236 244 Q256 232 272 246" stroke="#FFE494" stroke-width="5" stroke-linecap="round"/>
+  <path d="M286 352 C320 374, 366 372, 398 344" stroke="#FFE494" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M312 396 C356 418, 412 414, 456 382" stroke="#F5C542" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 10" opacity="0.6"/>
+  <!-- Sparkles -->
+  <path d="M140 165 L146 182 L163 188 L146 194 L140 211 L134 194 L117 188 L134 182 Z" fill="#D99B16" opacity="0.85"/>
+  <path d="M518 118 L523 132 L537 137 L523 142 L518 156 L513 142 L499 137 L513 132 Z" fill="#E66424" opacity="0.8"/>
+</svg>
+
+<svg class="goat-bg-left" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="130" cy="130" r="110" stroke="#B71C2C" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="130" cy="130" r="82" stroke="#D99B16" stroke-width="2"/>
+  <path d="M130 34 L144 106 L216 120 L144 134 L130 206 L116 134 L44 120 L116 106 Z" fill="#D99B16" fill-opacity="0.28"/>
+</svg>
+
+<canvas id="snowCanvas"></canvas>
+<canvas id="fireworksCanvas"></canvas>
+<div id="scanlineOverlay"></div>
+<div id="flashOverlay"></div>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="brand" onclick="App.go('menu')" title="На главный экран (Esc)">
+    <svg class="brand-goat-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="iconGold" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFF0AE"/>
+          <stop offset="55%" stop-color="#F5C542"/>
+          <stop offset="100%" stop-color="#E69A1E"/>
+        </linearGradient>
+      </defs>
+      <!-- Horns -->
+      <path d="M26 22 C24 10, 14 6, 8 12 C14 14, 19 18, 22 25 Z" fill="url(#iconGold)"/>
+      <path d="M38 22 C40 10, 50 6, 56 12 C50 14, 45 18, 42 25 Z" fill="url(#iconGold)"/>
+      <!-- Ears -->
+      <ellipse cx="16" cy="29" rx="7" ry="4" transform="rotate(-18 16 29)" fill="#FFE494"/>
+      <ellipse cx="48" cy="29" rx="7" ry="4" transform="rotate(18 48 29)" fill="#FFE494"/>
+      <!-- Goat Head -->
+      <path d="M20 26 C20 19, 44 19, 44 26 C44 37, 39 48, 32 52 C25 48, 20 37, 20 26 Z" fill="url(#iconGold)"/>
+      <!-- Beard -->
+      <path d="M27 50 L32 61 L37 50 Z" fill="#FFF0AE"/>
+      <!-- Eyes & Nose -->
+      <circle cx="27" cy="32" r="2.2" fill="#5A0B14"/>
+      <circle cx="37" cy="32" r="2.2" fill="#5A0B14"/>
+      <path d="M28.5 41 Q32 44.5 35.5 41" stroke="#5A0B14" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Crown spark -->
+      <path d="M32 6 L33.5 11 L38.5 12.5 L33.5 14 L32 19 L30.5 14 L25.5 12.5 L30.5 11 Z" fill="#FFFFFF" opacity="0.95"/>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-title">С новым <span class="yr">2027</span> годом</div>
+      <div class="brand-sub">Красной Огненной Козы</div>
+    </div>
+  </div>
+
+  <div class="top-clock">
+    <div class="top-clock-cd" id="topClockCd">До 2027: —</div>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn" onclick="App.go('pause')" title="Перерыв (P)">☕ Перерыв</button>
+    <button class="btn btn-icon" id="fsToggleBtn" onclick="App.toggleFullscreen()" title="Полный экран (F11)">⛶</button>
+  </div>
+</header>
+
+<!-- ===== PERSISTENT SIDE SCOREBOARD ===== -->
+<aside class="score-drawer" id="scoreDrawer">
+  <div class="score-drawer-head">
+    <h3>🏆 Счёт команд</h3>
+  </div>
+  <div id="teamsList"></div>
+  <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+    <button class="btn btn-pine btn-sm" onclick="App.addTeam()">+ Добавить команду</button>
+    <button class="btn btn-gold btn-sm" onclick="AudioFX.fanfare(); App.toast('🎺 Фанфары в честь лидера!')">🎺 Фанфары</button>
+  </div>
+</aside>
+
+<!-- ===== PHOTO COUNTDOWN OVERLAY (GAME 8 — 1 MINUTE) ===== -->
+<div class="photo-countdown" id="photoCountdown">
+  <div class="photo-countdown-sub" id="photoCountdownSub">ГОТОВЬТЕ ПОЗУ И РЕКВИЗИТ!</div>
+  <div class="photo-countdown-num" id="photoCountdownNum">1:00</div>
+  <div class="photo-countdown-actions">
+    <button class="btn btn-gold btn-lg" id="photoSnapNowBtn" onclick="App.photoJumpToFinal()">📸 Щёлкнуть сейчас (3-2-1)</button>
+    <button class="btn btn-lg" onclick="App.cancelPhotoCountdown()">✕ Отмена</button>
+  </div>
+</div>
+
+<!-- ===== CONFIRM MODAL ===== -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-card">
+    <h3 id="confirmTitle">Подтверждение</h3>
+    <p id="confirmText">Вы уверены?</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="App.closeConfirm()">Отмена</button>
+      <button class="btn btn-crimson" id="confirmOkBtn">Да, сбросить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox"></div>
+
+<!-- ===== MAIN STAGE ===== -->
+<main class="stage" id="stage">
+
+  <!-- 1. MAIN MENU -->
+  <section class="screen active" id="screen-menu">
+    <div class="menu-hero">
+      <div class="menu-title-block">
+        <div class="menu-zodiac-pill">🐐🔥 2027 — Год Красной Огненной Козы</div>
+        <h1>СЕМЕЙНЫЙ <span>ПРЯМОЙ ЭФИР</span> 2027</h1>
+        <div class="menu-subtitle">Вся семья за одним столом • 10 новогодних конкурсов • Выбирайте любой!</div>
+      </div>
+      <div class="menu-progress">
+        <div>
+          <div class="menu-progress-num" id="menuPlayedCount">0 / 10</div>
+          <div class="menu-progress-lbl">сыграно<br>конкурсов</div>
+        </div>
+        <button class="btn btn-gold" onclick="App.go('pause')">☕ На паузу</button>
+      </div>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+
+    <div class="menu-footer">
+      <div class="hotkeys-strip">
+        <span><span class="kbd">Пробел</span>Таймер / СТОП</span>
+        <span><span class="kbd">←</span><span class="kbd">→</span>Карточки</span>
+        <span><span class="kbd">Enter</span>Показать ответ</span>
+        <span><span class="kbd">P</span>Пауза</span>
+        <span><span class="kbd">Esc</span>Меню</span>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="App.confirmResetAll()">↺ Сбросить всё (начать новый вечер)</button>
+    </div>
+  </section>
+
+  <!-- 2. PAUSE / SCREENSAVER -->
+  <section class="screen" id="screen-pause">
+    <div class="pause-layout">
+      <!-- Top full-width news block -->
+      <div class="fun-card news-card">
+        <div class="fun-card-head">
+          <div class="fun-kicker">📺 ЭКСТРЕННЫЕ НОВОСТИ ВЕЧЕРА</div>
+        </div>
+        <div class="news-text" id="pauseNewsText"></div>
+        <div>
+          <div class="fun-progress"><div class="fun-progress-bar" id="pauseNewsBar"></div></div>
+        </div>
+      </div>
+
+      <!-- Full-width single-line countdown strip under news (no current time) -->
+      <div class="pause-countdown-box">
+        <div class="pause-countdown-title" id="pauseCdTitle">ДО НОВОГО 2027 ГОДА ОСТАЛОСЬ</div>
+        <div class="pause-countdown-val" id="pauseCdVal">—</div>
+      </div>
+
+      <!-- Bottom row: 2 balanced blocks (Micro-task & Prophecy) -->
+      <div class="pause-fun-row">
+        <div class="fun-card">
+          <div class="fun-card-head">
+            <div class="fun-kicker">🎲 МИКРО-ЗАДАНИЕ ДЛЯ СТОЛА</div>
+          </div>
+          <div class="mini-fun-text" id="pauseTaskText"></div>
+          <div class="fun-progress"><div class="fun-progress-bar" id="pauseTaskBar"></div></div>
+        </div>
+
+        <div class="fun-card">
+          <div class="fun-card-head">
+            <div class="fun-kicker">🔮 ПРЕДСКАЗАНИЕ НА 2027</div>
+          </div>
+          <div class="mini-fun-text" id="pauseProphecyText"></div>
+          <div class="fun-progress"><div class="fun-progress-bar" id="pauseProphecyBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DYNAMIC GAME SCREEN -->
+  <section class="screen" id="screen-game">
+    <div id="gameContainer" style="display:flex; flex-direction:column; flex:1;"></div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================================
+   DATA: ALL 10 GAMES + PAUSE SCREEN CONTENT
+   ========================================================================= */
+const GAMES_META = [
+  { id: 'slang',  num: 1, emoji: '🗣️', title: 'Высший совет по чистоте речи', desc: 'Новый сленг и ретро-словечки. Угадайте, что на самом деле сказали!', tags: ['2 режима', '30 сек', 'Всей семьёй'] },
+  { id: 'court',  num: 2, emoji: '⚖️', title: 'Новогодний суд: внезапные улики', desc: 'Абсурдные обвинения и новые улики каждые 15 секунд. Оправдайся любой ценой!', tags: ['45 сек', 'С судьями'] },
+  { id: 'temp',   num: 3, emoji: '🌡️', title: 'Средняя температура по столу', desc: 'Открытые вопросы без правильного ответа. Совпади с большинством или с ответом судьи!', tags: ['12 вопросов', '30 сек'] },
+  { id: 'karaoke',num: 4, emoji: '🎤', title: 'Караоке на паузе', desc: 'Продолжи строку из хитов трёх эпох + бонус «Нейро-перевод» на канцелярский язык.', tags: ['3 эпохи', 'Бонус-режим'] },
+  { id: 'critic', num: 5, emoji: '⭐', title: 'Критик с дивана', desc: 'Угадай культовый фильм, мультик или новогоднее блюдо по едкому отзыву на 1 звезду.', tags: ['15 отзывов', 'Фильмы и еда'] },
+  { id: 'prompt', num: 6, emoji: '🔍', title: 'Что это вообще такое?', desc: 'Угадайте 20 предметов по увеличенным фото.', tags: ['20 фото', '5 сек на кадр'] },
+  { id: 'drone',  num: 7, emoji: '🚁', title: 'Голосовой дрон за мандарином', desc: 'Проведи игрока с завязанными глазами с помощью кодовых слов. Без «лево/право»!', tags: ['Секундомер', '+5 сек штраф'] },
+  { id: 'frame',  num: 8, emoji: '📸', title: 'Реконструкция кадра', desc: 'Повтори знаменитую сцену, картину или мем. По кнопке «3-2-1-ФОТО!» — отсчёт 1 минута и вспышка!', tags: ['10 сцен', '1 мин + вспышка'] },
+  { id: 'catch',  num: 9, emoji: '🎯', title: 'Поймай 20.27', desc: 'Счётчик исчезает через 3 секунды. Нажми ПРОБЕЛ ровно на 20.27! Таблица лидеров вечера.', tags: ['Мини-игра', 'Рекорды'] },
+  { id: 'cup',    num: 10, emoji: '🥤', title: 'Точка невозврата', desc: 'Поставь стаканчик дальше всех за линию, не заступив и не коснувшись пола.', tags: ['Физика', 'Зачёт см'] }
+];
+
+const DATA = {
+  pauseNews: [
+    'Рекламная пауза: спонсор этого перерыва — салат, который вы просили не трогать до полуночи.',
+    'Срочное сообщение: уровень мандаринового оптимизма в комнате превысил допустимую норму в 3 раза.',
+    'Технический перерыв: кто-то должен пойти на кухню и с умным видом проверить, остыло ли горячее.',
+    'Метеосводка стола: ожидаются локальные осадки из майонеза и порывы смеха до 12 баллов.',
+    'Официальное заявление: фраза «да я совсем чуть-чуть положу» признана самой опасной в 2026 году.',
+    'Научный факт: последний кусочек сыра на тарелке существует в состоянии квантовой суперпозиции.',
+    'Экстренный выпуск: бутерброд со шпротами пропал без следа. Подозреваются все, кто сейчас улыбается.',
+    'Совет диетолога: если есть стоя и быстро, калории не успевают понять, в какую сторону идти.',
+    'Хроника вечера: пульт от телевизора официально считается объектом культурного наследия.',
+    'Репортаж с дивана: вероятность произнести фразу «Ну, за здоровье!» в ближайшие 10 минут — 98%.',
+    'Внимание, розыск: разыскивается тот, кто всегда говорит «в следующем году точно начну бегать».',
+    'Информационная служба напоминает: холодец не дрожит, он просто волнуется перед тостом.',
+    'Блиц-опрос показал: 100% присутствующих ждут, пока кто-то другой первым разрежет торт.',
+    'Поздравление от символа 2027 года: Красная Огненная Коза одобряет зелень, мандарины и громкий смех!',
+    'Сенсация: установлено, что фраза «я уже выхожу» в новогоднюю ночь удлиняет время в среднем на 40 минут.',
+    'Предупреждение для гостей: количество салфеток на столе обратно пропорционально вероятности пролить компот.',
+    'По данным семейной разведки, в духовке происходит что-то очень вкусное, но открывать её категорически запрещено.',
+    'Редакция напоминает: первый, кто зевнёт после полуночи, официально назначается главным по завариванию чая.',
+    'Оперативная сводка: мишура с ёлки уже найдена в трёх неожиданных местах, включая тапочки.',
+    'Неожиданный факт: в новогоднюю ночь даже люди на диете признают, что бутерброд с икрой — это витамин.',
+    'Эфирное объявление: через пару минут объявляется всеобщая улыбка в честь того, что мы все собрались вместе.',
+    'Спорт-хроника: соревнование по самой быстрой очистке мандаринов переносится на после горячего.',
+    'Учёные доказали: скорость исчезновения бутерброда с икрой напрямую зависит от того, отвернулись ли вы на секунду.',
+    'Философский вопрос ночи: если съесть конфету после полуночи 31 декабря, она считается прошлогодней или уже 2027-го?',
+    'Разоблачение века: человек, обещавший «просто посидеть один часик», замечен в тапочках и с добавкой оливье.',
+    'Молния: семейная комиссия постановила, что фраза «ой, да там нечего мыть» является художественным преувеличением.',
+    'Инсайд с кухни: количество пустых контейнеров, которые завтра нужно будет раздать, официально превысило лимит.',
+    'Эксклюзив: по версии хозяйки стола, все присутствующие за столом всё равно «слишком мало поели».',
+    'Хроника дня: если нажать на кнопку гирлянды три раза, настроение автоматически перейдёт в режим «Праздник».',
+    'Сводка новостей: обнаружен человек, который знает, где лежат вторые тапочки, но хранит государственную тайну.',
+    'Внимание, важно: фраза «ну ладно, последний кусочек» официально зарегистрирована как бесконечный цикл.',
+    'Культурный обзор: споры о том, чья мама вкуснее делает шубу, признаны объектом семейного наследия.',
+    'Репортаж с балкона: мандариновая кожура в радиусе трёх метров официально улучшает карму.',
+    'Экстренный опрос: 99% гостей подтверждают, что к десерту у них открывается «отдельный карман».',
+    'Сообщение от Деда Мороза: олени в восторге от тёплого приёма, но просят больше морковки в следующем году.',
+    'Загадка ночи: почему в гостях чай всегда вкуснее, чем дома, хотя пакетики одинаковые?',
+    'Точная наука: количество шуток за столом растёт ровно на 14% с каждым новым тостом.'
+  ],
+
+  pauseTasks: [
+    'Чокнись бокалом с тем, кто родился в самом тёплом месяце.',
+    'Найди на столе самый маленький кусок хлеба и торжественно его покажи.',
+    'Сделай комплимент соседу справа, но только про его обувь или носки.',
+    'Назови три вещи красного цвета в комнате за 5 секунд.',
+    'Сфоткай (или мысленно запечатлей) самый довольный взгляд за столом.',
+    'Произнеси тост ровно из трёх слов, не используя слово «здоровье».',
+    'Пожми руку человеку напротив и пожелай ему неожиданно приятную мелочь.',
+    'Опиши свой идеальный завтрак 1 января одним прилагательным.',
+    'Кто последний пил чай в этом году — признавайтесь! Остальные аплодируют.',
+    'Поделись самой смешной покупкой за 2026 год.',
+    'Придумай новое название для салата «Селёдка под шубой».',
+    'Зажмурься и с закрытыми глазами укажи на ближайшую мандаринку.',
+    'Скажи «С Новым годом!» так, будто объявляешь рейс в аэропорту.',
+    'Обменяйся салфеткой с соседом слева — теперь это договор о дружбе на 2027 год.',
+    'Вспомни песню, которая точно играла на вашем самом запоминающемся Новом году.',
+    'Покажи без слов, какое блюдо на этом столе твоё самое любимое.',
+    'Придумай смешное звание для соседа напротив (например: «Генерал бутербродов»).',
+    'Вместе с соседом слева скажите одновременно первое новогоднее слово, которое придёт в голову.',
+    'Вспомни лучший совет, который ты слышал в 2026 году.',
+    'Сделай селфи (или мысленный снимок) с самым ярким предметом на столе.',
+    'За 5 секунд придумай новый вид спорта для новогодних каникул.',
+    'Назови два цвета, которые у тебя ассоциируются с идеальным отдыхом.',
+    'Поблагодари всех за столом ровно в одном предложении — коротко, но душевно.',
+    'Угадай, кто из сидящих за столом первым проснётся 1 января.',
+    'Произнеси поздравление из 5 слов, чтобы ВСЕ они начинались на букву «С» (или «П»).',
+    'Вспомни 4 города на букву «М» за 7 секунд без подсказок зала!',
+    'Посчитай вслух от 30 до 0 через три (30, 27, 24…), не сбиваясь!',
+    'Скажи скороговорку «Корабли лавировали, лавировали, да не вылавировали» дважды подряд.',
+    'Придумай рифму к слову «мандарин» и вставь её в тост за 10 секунд.',
+    'Не используя слова «да», «нет» и «не», ответь на три быстрых вопроса соседа справа.',
+    'Придумай слоган для вашей семьи на 2027 год (не длиннее 6 слов).',
+    'Назови 3 зимних фильма, в названии которых есть слово «снег», «зима» или «мороз».',
+    'Сделай максимально торжественный поклон и объяви себя министром мандаринов.',
+    'Попробуй угадать, сколько примерно мандаринов сегодня на столе.',
+    'Передай соседней стороне стола воздушное «спасибо» за вкусный вечер.',
+    'Скажи одно комплиментное слово на каждую букву слова «КОЗА».',
+    'Вспомни самый смешной школьный или рабочий случай за этот год.',
+    'Сделай вид, что ты диктор прогноза погоды, и объяви «погоду» за этим столом.',
+    'Одним движением покажи, как ты танцуешь, когда никто не видит.',
+    'Выбери человека слева и скажи, какой суперспособностью он точно обладает.'
+  ],
+
+  pauseProphecies: [
+    'В 2027 году вы найдёте деньги в зимней куртке. Даже если искали ключи.',
+    'Ваш главный талант 2027-го — приходить на ужин ровно тогда, когда всё уже готово.',
+    'Ждите приятную поездку туда, где связь ловит плохо, а настроение — на все сто.',
+    'Пульт от телевизора и второй носок наконец-то выйдут из подполья.',
+    'В марте вас ждёт неожиданный комплимент, а в июле — повод им похвастаться.',
+    '2027 год подарит вам больше поводов для фразы «Вот это мы удачно зашли!».',
+    'Каждое утро будет начинаться либо с идеального кофе, либо с хорошей новости.',
+    'Ваши шутки за столом в этом году официально выходят на новый уровень.',
+    'В 2027-м все очереди, в которые вы встанете, будут двигаться быстрее соседних.',
+    'К концу года у вас появится минимум три истории, которые начнутся со слов «Никогда не поверите...».',
+    'Погода будет подстраиваться под ваши выходные (ну, хотя бы через раз).',
+    'Удача решила подписаться на вас и поставить колокольчик уведомлений.',
+    'Ожидается резкое увеличение количества тёплых встреч без особого повода.',
+    'В 2027-м вы точно научитесь говорить «нет» лишним делам и «да» вкусному десерту.',
+    'Весной вас ждёт приятный сюрприз в самом обычном буднем дне.',
+    'Год Красной Огненной Козы будет щедрым на энергию, тепло и громкий семейный смех!',
+    'В 2027-м вы наконец-то закроете то самое дело, которое откладывали три понедельника подряд.',
+    'К вам нагрянет удача — причём без звонка, но с очень приятным подарком.',
+    'В мае ожидается повод гордиться собой, а в августе — повод ничего не делать и радоваться жизни.',
+    'Ваши планы на 2027 год сбудутся даже лучше, чем вы их сейчас формулируете.',
+    'В этом году кофе будет крепче, сон — глубже, а новости — добрее.',
+    'Рядом будут люди, с которыми хочется молчать, смеяться и делить последнюю конфету.',
+    'Вас ждёт неожиданное знакомство или встреча, которая очень пригодится осенью.',
+    'Все потерянные мелочи в доме начнут возвращаться по одной — начиная с флешки.',
+    'В 2027 году ваш холодильник чаще будет радовать, чем удивлять пустотой.',
+    'Финансовая интуиция включится на полную мощность: покупки будут только удачными.',
+    'В 2027-м вы выиграете минимум один важный спор, просто спокойно дослушав собеседника.',
+    'Самое смелое желание, которое вы постесняетесь сказать вслух, начнёт сбываться уже весной.',
+    'Этот год научит вас находить короткую дорогу там, где остальные стоят в пробке.',
+    'Ваша фраза «ну я же говорил!» в 2027 году прозвучит минимум семь раз — и всегда по делу.',
+    'Осень принесёт неожиданный поворот, который потом вы назовёте главным везением года.',
+    'В 2027-м вы чаще будете ловить себя на мысли: «А ведь всё складывается даже лучше, чем думалось!».',
+    'Ждите неожиданно щедрый подарок от человека, от которого совсем этого не ожидали.',
+    'Ваша интуиция в новом году сработает так точно, что друзья начнут спрашивать советы.',
+    'Летом вас ждёт вечер, который захочется пересказывать ещё минимум пять лет.',
+    'Красная Огненная Коза обещает: все ваши добрые дела вернутся вдвойне!',
+    'В 2027 году вы освоите одно классное новое умение, которое приятно удивит близких.',
+    'Удача решила пересесть к вам за стол и не уходить минимум до следующего декабря.',
+    'Самая вкусная пицца, лучший кофе и самые душевные разговоры уже в пути к вам.',
+    'В этом году меньше будет суеты «надо успеть» и больше моментов «как же хорошо!».',
+    'Вас ждёт яркий творческий порыв — не бойтесь пробовать новое, в 2027-м всё получится!'
+  ],
+
+  slangModern: [
+    { q: 'Имба', a: 'Нечто невероятно крутое, мощное и вне конкуренции (от англ. imbalanced).' },
+    { q: 'Кринж', a: 'Чувство неловкости, «испанский стыд» за чьи-то слова или поступки.' },
+    { q: 'Вайб', a: 'Атмосфера, настроение, энергетика места, песни или компании.' },
+    { q: 'Ред флаг', a: '«Тревожный звоночек», признак того, что с человеком или делом будут проблемы.' },
+    { q: 'Скуф', a: 'Ироничное прозвище мужчины, который запустил себя, много сидит дома и любит поворчать.' },
+    { q: 'Краш', a: 'Человек, который очень нравится, предмет тайной или явной симпатии.' },
+    { q: 'Гостинг', a: 'Когда человек внезапно исчезает из переписки и жизни без объяснения причин.' },
+    { q: 'Слэй', a: 'Блестяще справиться, выглядеть потрясающе, «просто разорвать» (похвала).' },
+    { q: 'Чиллить', a: 'Расслабляться, ничего не делать, отдыхать в своё удовольствие.' },
+    { q: 'Флексить', a: 'Хвастаться, красоваться, либо просто ярко танцевать и ловить кураж.' },
+    { q: 'Токсик', a: 'Человек, после общения с которым остаётся неприятный осадок и портится настроение.' },
+    { q: 'Хайп', a: 'Шумиха, резкая популярность вокруг события, вещи или человека.' },
+    { q: 'Пруфы', a: 'Доказательства, скриншоты, факты, подтверждающие слова.' },
+    { q: 'Ловить триггер', a: 'Резко разозлиться или расстроиться из-за какой-то мелочи или фразы.' },
+    { q: 'Ламповый', a: 'Уютный, душевный, тёплый по атмосфере (как сегодняшнее застолье).' },
+    { q: 'Грин флаг', a: '«Зелёный свет», хороший признак: надёжный человек, классное дело или удачный выбор.' },
+    { q: 'Душнила', a: 'Зануда, который любит всех поправлять и портит лёгкую атмосферу длинными лекциями.' },
+    { q: 'Рофл', a: 'Шутка, прикол, весёлый розыгрыш или смешная ситуация.' },
+    { q: 'Скилл', a: 'Навык, умение, мастерство в каком-нибудь деле.' },
+    { q: 'Агриться', a: 'Злиться, вспыхивать, остро реагировать на замечание или шутку.' },
+    { q: 'Фейк', a: 'Подделка, выдуманная новость или ненастоящая информация.' },
+    { q: 'Лутать', a: 'Собирать, добывать, выгодно забирать что-то ценное (например, конфеты со стола).' },
+    { q: 'Закинуть донат', a: 'Добровольно поддержать кого-то деньгами (как чаевые за хорошую шутку или песню).' },
+    { q: 'Катка', a: 'Одна игровая партия, матч или раунд.' },
+    { q: 'Делулу', a: 'От англ. delusional — человек в розовых очках, строящий нереалистичные мечты (иронично).' },
+    { q: 'Симп', a: 'Тот, кто слишком сильно и односторонне угождает человеку, который ему нравится.' },
+    { q: 'Байт', a: 'Провокация, приманка в разговоре или интернете, чтобы вызвать бурную реакцию.' },
+    { q: 'Шеймить', a: 'Стыдить, осуждать или высмеивать человека за его выбор, внешность или привычки.' },
+    { q: 'Дроп', a: 'Выпуск, релиз или неожиданное появление новой вещи, песни или коллекции.' },
+    { q: 'Газлайтинг', a: 'Манипуляция, при которой человека пытаются убедить, что ему всё «показалось».' },
+    { q: 'Абьюз', a: 'Систематическое психологическое давление или неуважительное отношение к близкому.' },
+    { q: 'Ливнуть', a: 'Резко уйти, покинуть чат, компанию или игру (от англ. leave).' },
+    { q: 'Сабж', a: 'Главная тема разговора, предмет обсуждения (от англ. subject).' },
+    { q: 'Тащить / Затащить', a: 'Вытянуть почти проигранное дело или раунд на своём мастерстве.' }
+  ],
+
+  slangRetro: [
+    { q: 'Фарца', a: 'Подпольная торговля редкими импортными вещами (джинсы, пластинки, жвачка).' },
+    { q: 'Дискотека с медляком', a: 'Танцы, где все ждут медленную композицию, чтобы наконец-то пригласить пару.' },
+    { q: 'Дать по шапке', a: 'Сильно отругать, наказать или поставить на место.' },
+    { q: 'Дефицит', a: 'Редкий товар, который нельзя было просто купить — его «доставали» по блату.' },
+    { q: 'Стиляга', a: 'Модник 50–60-х в яркой одежде, с коком на голове и любовью к джазу.' },
+    { q: 'Фуфло', a: 'Некачественная вещь, подделка, ерунда или откровенная ложь.' },
+    { q: 'Взять на карандаш', a: 'Взять на заметку, запомнить, чтобы потом обязательно проверить или спросить.' },
+    { q: 'Шабашник', a: 'Человек, подрабатывающий частным ремонтом или халтурой мимо основной работы.' },
+    { q: 'Чувак / Чувиха', a: 'Парень / девушка (совсем как современные «бро» или «подруга»).' },
+    { q: 'Прикид', a: 'Одежда, наряд, стильный образ (по-современному — «аутфит» или «лук»).' },
+    { q: 'Забить стрелку', a: 'Назначить встречу в определённом месте (иногда для серьёзного разговора).' },
+    { q: 'Обломилось', a: 'Внезапно повезло, перепало бесплатно или досталось без усилий.' },
+    { q: 'По блату', a: 'Через нужные знакомства и связи, в обход общей очереди.' },
+    { q: 'На мази', a: 'Дело идёт отлично, всё договорено и почти готово.' },
+    { q: 'Клёво / Атас!', a: 'Здорово, потрясающе, высший класс! (Иногда «атас» означало ещё и «опасность, шухер!»).' },
+    { q: 'Базарить', a: 'Болтать, вести разговор, обсуждать дела (иногда долго и с эмоциями).' },
+    { q: 'Запорожец с прицепом', a: 'Шутливое обозначение небыстрой, но неутомимой техники или долгих сборов.' },
+    { q: 'Утюг', a: 'Опытный делец-посредник, скупавший и перепродававший модные импортные вещи.' },
+    { q: 'Халтура', a: 'Подработка на стороне или небрежно сделанная работа на скорую руку.' },
+    { q: 'Шухер', a: 'Тревога, опасность, сигнал «быстро делаем вид, что мы заняты делом!».' },
+    { q: 'Плеер с карандашом', a: 'Кассету перематывали вручную на карандаше, чтобы сэкономить батарейки в плеере.' },
+    { q: 'Авоська', a: 'Сетчатая сумка, которую носили в кармане «на авось» — вдруг в магазине выбросят дефицит.' },
+    { q: 'Магнитофонная «тусовка»', a: 'Дружеские посиделки с песнями под кассетный магнитофон или гитару.' },
+    { q: 'Диск-жокей', a: 'Ведущий дискотеки, ставивший пластинки и бобины (предшественник современного диджея).' },
+    { q: 'На халяву', a: 'Бесплатно, даром, за чужой счёт.' },
+    { q: 'Варёнки', a: 'Модные в конце 80-х джинсы, которые вручную «варили» в отбеливателе для разводов.' },
+    { q: 'Аляска', a: 'Культовая тёплая зимняя куртка с капюшоном, отороченным мехом — предел мечтаний!' },
+    { q: 'Шестидесятник', a: 'Представитель интеллигенции эпохи «оттепели» 60-х — с гитарой, стихами и спорами на кухне.' },
+    { q: 'Пласт', a: 'Грампластинка (винил), чаще всего редкая импортная, которую берегли как сокровище.' },
+    { q: 'Видак', a: 'Видеомагнитофон VHS — символ домашнего кинозала конца 80-х и 90-х.' },
+    { q: 'Лимитчик', a: 'Приезжий работник, получивший временную прописку в крупном городе по лимиту предприятий.' },
+    { q: 'Чековая «Берёзка»', a: 'Валютный магазин СССР, где редкие товары продавали только за специальные чеки и валюту.' },
+    { q: 'Профком', a: 'Профсоюзный комитет на заводе или в институте, где распределяли путёвки и подарки.' },
+    { q: 'Кроссовки «Адики» (или «Ботасы»)', a: 'Культовая чехословацкая обувь «Botas» или желанные импортные кроссовки Adidas.' },
+    { q: '«Пирожок» (авто)', a: 'Народное прозвище советского фургончика ИЖ-2715, который возил всё — от хлеба до мебели.' },
+  ],
+
+  courtCases: [
+    'Кто подменил сладкие новогодние мандарины на подозрительно кислые?',
+    'Кто незаметно съел последний бутерброд со шпротами и оставил пустую тарелку?',
+    'Кто весь вечер держит пульт от телевизора и переключает каналы на самом интересном месте?',
+    'Кто первым предложил «попробовать оливье, пока он ещё тёплый» и уменьшил миску на треть?',
+    'Кто сказал фразу «Давайте в этом году без подарков», а сам пришёл с самым большим пакетом?',
+    'Кто пересолил холодец и пытается свалить всё на «новый рецепт из интернета»?',
+    'Кто спрятал самую красивую ёлочную игрушку на заднюю ветку, чтобы никто не спорил?',
+    'Кто постоянно заглядывает в холодильник с надеждой, что там появилась новая еда?',
+    'Кто выкрутил гирлянду на самый бешеный режим мигания, будто дома космодром?',
+    'Кто незаметно подложил соседу двойную порцию холодца, хотя тот просил «маленький кусочек»?',
+    'Кто первым съел всю красную икру и оставил хлеб с маслом «на память»?',
+    'Кто в прошлом году обещал «выкинуть ёлку до февраля», а выкинул к майским праздникам?',
+    'Кто таинственно потерял самую удобную поварёшку прямо перед подачей горячего?',
+    'Кто всё время говорит «я не голодный», но при этом держит вилку наготове?',
+    'Кто открыл бутылку шампанского так громко, что соседи тоже загадали желание?',
+    'Кто убедил всех, что «давайте сыграем ещё один быстрый раунд» — и затянул вечер на два часа?',
+    'Кто подменил сладкую соль на… стоп: кто тайно переклеил бумажки с подарками под ёлкой?',
+    'Кто на полном серьёзе начал спор о том, нужен ли в оливье свежий огурец или только солёный?',
+    'Кто съел шоколадные медали с ёлки и аккуратно вернул на ветку пустую фольгу?',
+    'Кто сказал «да я просто посмотрю, что в коробке», и случайно порвал всю подарочную бумагу?'
+  ],
+
+  courtClues: [
+    'На месте преступления найден один одинокий лавровый лист.',
+    'Свидетели слышали подозрительное хрустение огурцом около 21:40.',
+    'В кармане подозреваемого обнаружены две блестящие конфетки и совесть (мало).',
+    'У потерпевшего был алиби-свидетель, но его подкупили кусочком торта.',
+    'На тапочках обвиняемого зафиксированы следы свежего серпантина.',
+    'Камеры наблюдения (кошка/собака) всё видели, но молчат из принципа.',
+    'Отпечатки пальцев идеально совпадают с отпечатками на крышке банки с горошком.',
+    'Телефон подозреваемого был замечен рядом с микроволновкой.',
+    'Почерк в новогодней открытке подозрительно дрожит.',
+    'В 22:15 кто-то тихо напевал «Пять минут» — и голос очень похож!',
+    'Под салфеткой найдена записка со словом «НЕ ТРОГАТЬ!».',
+    'У обвиняемого внезапно стал слишком невинный взгляд, когда задали вопрос.',
+    'Экспертиза установила: запах мандаринов от рук держится уже сорок минут.',
+    'Сосед по столу подтвердил, что подозреваемый трижды спросил «А добавка есть?».',
+    'Улика №13: одна таинственно пропавшая вилка из праздничного набора.',
+    'На рукаве найден подозрительный след от мандаринового сока.',
+    'Свидетель утверждает, что обвиняемый ушёл «просто проветриться» прямо к десерту.',
+    'На кухонном столе обнаружена пустая обёртка, сложенная в идеальный кораблик.',
+    'В истории поиска подозреваемого найдено: «как быстро открыть шампанское без шума».',
+    'Обвиняемый утверждает, что это был «контрольный кусь для проверки качества».',
+    'Рядом с ёлкой найдена потерянная гирляндная лампочка и чек на три лимона.',
+    'Секретная экспертиза показала: в миске стало на ровно три ложки меньше.',
+    'В комнате внезапно погас свет ровно на две секунды — и именно в этот момент всё случилось!',
+    'Признание почти получено: обвиняемый только что хитро улыбнулся.',
+    'На спинке стула обвиняемого найдена одна блестящая дождинка явно криминального происхождения.',
+    'Внутреннее расследование показало: в вазе с конфетами остались только самые невкусные карамельки.',
+    'Обвиняемый три раза сказал фразу «Честное слово, это не я!» — слишком подозрительно.',
+    'Под скатертью обнаружен стратегический запас хлебных крошек.',
+    'У подозреваемого внезапно зазвонил телефон, но он сбросил вызов со словами «потом перезвоню».',
+    'Эксперт-криминалист подтвердил: ложка стояла под углом 45 градусов — это прямое указание на обвиняемого.',
+    'Кто-то видел, как обвиняемый подмигнул Деду Морозу под ёлкой.',
+    'На кухне найдена тарелка с аккуратно спрятанной зеленью, которую кто-то не любит.',
+    'В кармане куртки обнаружен прошлогодний билет в кино — мотив налицо!',
+    'Свидетельница (тётя) сказала: «Я сразу заметила, что он сегодня слишком весёлый».',
+    'На столе осталась записка «Я на секунду!» без подписи и даты.',
+    'Отсутствие доказательств суд официально признаёт самым подозрительным доказательством!',
+    'Показания свидетелей расходятся: двое утверждают, что обвиняемый в этот момент молчал и жевал.',
+    'На телефоне обвиняемого включён режим полёта — явная попытка замести цифровые следы!',
+    'Кто-то только что сменил тему разговора на погоду. Классическая уловка!',
+    'На салфетке обнаружена зашифрованная схема из трёх точек и стрелки в сторону холодильника.',
+    'Выяснилось, что у обвиняемого был мотив ещё с прошлогоднего Нового года.',
+    'Судебная экспертиза установила: запах жареной картошки с кухни сбивает свидетелей с толку.',
+    'Обвиняемый обязан прямо сейчас сделать максимально невинные глаза и продолжить оправдание!',
+    'Неожиданный поворот: часть вины официально перекладывается на кота (если кота нет — на соседа слева).'
+  ],
+
+  tempQuestions: [
+    'Первое действие, которое вы совершаете утром 1 января?',
+    'Что самым первым исчезает с новогоднего стола?',
+    'Какой фильм невозможно НЕ посмотреть хотя бы фоном в праздники?',
+    'Самое бесполезное, но любимое новогоднее украшение в доме?',
+    'Какой подарок из детства запомнился больше всего?',
+    'Сколько дней после Нового года нормально доедать салаты?',
+    'Какая песня точно заставит всех подпевать?',
+    'Главный признак того, что праздник по-настоящему удался?',
+    'Самая смешная новогодняя традиция вашей семьи?',
+    'Что всегда обещают себе 31 декабря, но забывают к 10 января?',
+    'Какое блюдо на столе — абсолютный король вечера?',
+    'Идеальная погода на Новый год: мороз со снегом, мягкий снег или южный пляж?',
+    'Какой напиток — главный символ вашего праздника?',
+    'Что лучше: громкий салют за окном или тихий вечер с пледом и фильмом?',
+    'Какая суперсила пригодилась бы 1 января утром?',
+    'Какой цвет на столе или в одежде приносит больше всего настроения?',
+    'Лучший способ провести 2 января?',
+    'Что чаще всего теряется в доме прямо перед праздником?',
+    'Какой самый смешной тост можно придумать на 2027 год?',
+    'Чай или кофе под новогодний торт?',
+    'Какой мультик из детства вы бы пересмотрели прямо сейчас?',
+    'Что самое вкусное: горячее, салаты или десерт?',
+    'Одно слово, которое лучше всего описывает 2026 год?',
+    'Какой фильм 100% надо пересмотреть, даже если знаешь его наизусть?',
+    'С чего лучше начинать идеальное утро выходного дня?',
+    'Самый неожиданный, но полезный подарок, который может быть под ёлкой?',
+    'Если бы можно было отменить одно домашнее дело навсегда — какое?',
+    'Какая вещь всегда должна лежать в сумке/кармане на всякий случай?'
+  ],
+
+  karaokeLines: {
+    '60-80': [
+      { era: '60–80-е', q: 'Я спросил у ясеня, где моя любимая… _______', a: 'Ясень не ответил мне, качая головой.' },
+      { era: '60–80-е', q: 'Уно-уно-уно-ун моменто… _______', a: 'Сакраменто, сакраменто!' },
+      { era: '60–80-е', q: 'И уносит меня, и уносит меня в звенящую снежную даль… _______', a: 'Три белых коня, эх, три белых коня — декабрь, январь и февраль!' },
+      { era: '60–80-е', q: 'Маленькой ёлочке холодно зимой, из лесу ёлочку… _______', a: 'Взяли мы домой!' },
+      { era: '60–80-е', q: 'Поворот, вот он поворот, и мотор ревёт… _______', a: 'Что он нам несёт — пропасть или взлёт, омут или брод?' },
+      { era: '60–80-е', q: 'Снег кружится, летает, летает… _______', a: 'И позёмкою клубя, заметает зима, заметает всё, что было до тебя.' },
+      { era: '60–80-е', q: 'В лесу родилась ёлочка, в лесу она росла… _______', a: 'Зимой и летом стройная, зелёная была.' },
+      { era: '60–80-е', q: 'А мне всё равно, а мне всё равно, пусть боимся мы… _______', a: 'Волка и сову!' },
+      { era: '60–80-е', q: 'Ничего на свете лучше нету, чем бродить… _______', a: 'Друзьям по белу свету!' },
+      { era: '60–80-е', q: 'Расскажи, Снегурочка, где была… _______', a: 'Расскажи-ка, милая, как дела?' },
+      { era: '60–80-е', q: 'Комарово — на недельку, до второго… _______', a: 'Я уеду в Комарово!' },
+      { era: '60–80-е', q: 'Синий иней — синий, синий иней лёг… _______', a: 'Лёг на провода, в небе тёмно-синем синяя звезда!' },
+      { era: '60–80-е', q: 'Звенит январская вьюга, и ливни хлещут упруго… _______', a: 'И звёзды мчатся по кругу, и шумят города!' }
+    ],
+    '90-00': [
+      { era: '90–00-е', q: 'Крошка моя, я по тебе скучаю… _______', a: 'Я от тебя письма не получаю.' },
+      { era: '90–00-е', q: 'А я не хочу, не хочу по расчёту, а я по любви… _______', a: 'По любви хочу!' },
+      { era: '90–00-е', q: 'Тополиный пух, жара, июль… _______', a: 'Ночи такие лунные!' },
+      { era: '90–00-е', q: 'Ну где же вы, девчонки, девчонки, девчонки… _______', a: 'Короткие юбчонки, юбчонки, юбчонки!' },
+      { era: '90–00-е', q: 'Снежинка — пока часы двенадцать бьют… _______', a: 'Загадай скорей желание, пусть оно исполнится!' },
+      { era: '90–00-е', q: 'Новогодняя: «К нам приходит Новый год…» _______', a: 'Счастья, радости несёт!' },
+      { era: '90–00-е', q: 'Секрет, солнышко моё… _______', a: 'Взгляни на меня, это я, твоя ласковая тень!' },
+      { era: '90–00-е', q: 'На-на-на, белые розы, беззащитны шипы… _______', a: 'Что с ними сделал снег и морозы, лёд витрин голубых.' },
+      { era: '90–00-е', q: 'Алёшка — ты её целуешь, а она… _______', a: 'Говорит, что я ей не нужен.' },
+      { era: '90–00-е', q: 'Тучи — а я не знал, что любовь может быть жестокой… _______', a: 'А сердце таким одиноким.' },
+      { era: '90–00-е', q: 'Владивосток 2000 — уходим, уходим, уходим… _______', a: 'Наступят времена почище!' },
+      { era: '90–00-е', q: 'Батарейка — но только вот беда… _______', a: 'О-о-о-о, батарейка!' },
+      { era: '90–00-е', q: 'Зимний вечер — снег за окном кружится, мы… _______', a: 'Мы будем вместе, ты и я!' }
+    ],
+    '10-20': [
+      { era: '2010–2020-е', q: 'Между нами тает лёд… _______', a: 'Пусть теперь нас никто не найдёт.' },
+      { era: '2010–2020-е', q: 'Незабудка — твой любимый цветок… _______', a: 'Воздушный поцелуй станет самым горьким.' },
+      { era: '2010–2020-е', q: 'Юность — это когда мы… _______', a: 'Звук поставим на всю, и соседи не спят!' },
+      { era: '2010–2020-е', q: 'Малиновый свет упал на… _______', a: 'На твой портрет, ты так красива, спору нет.' },
+      { era: '2010–2020-е', q: 'Солнце Монако — для чего мне солнце… _______', a: 'Для чего мне луна, если ты рядом со мной!' },
+      { era: '2010–2020-е', q: 'Новый год к нам мчится, скоро всё случится… _______', a: 'Сбудется, что снится!' },
+      { era: '2010–2020-е', q: 'Комета — ты моя… _______', a: 'Ярко светит, но не обжигает.' },
+      { era: '2010–2020-е', q: 'Мама, я танцую… _______', a: 'И мне не надо никого!' },
+      { era: '2010–2020-е', q: 'Седая ночь (новый хит) — и снова… _______', a: 'Седая ночь, и только ей доверяю я.' },
+      { era: '2010–2020-е', q: 'Грустный дэнс — мы с тобой… _______', a: 'Танцуем под дождём, и нам всё равно.' },
+      { era: '2010–2020-е', q: 'Ягода малинка — оп-оп-оп… _______', a: 'Крутит головой, залетает в топ!' },
+      { era: '2010–2020-е', q: 'Пчеловод — ты пчела, я пчеловод… _______', a: 'А мы любим мёд!' },
+      { era: '2010–2020-е', q: 'Царица — теперь он пьяный по твоей вине… _______', a: 'Царица, царица!' }
+    ]
+  },
+
+  neuroSongs: [
+    { q: 'В хвойном массиве зафиксирован факт рождения вечнозелёного объекта. Данный объект продемонстрировал сезонную устойчивость окраски как в летний, так и в зимний период.', a: '«В лесу родилась ёлочка»' },
+    { q: 'Гражданин просит ясеня и тополь предоставить геолокационные данные своей романтической партнёрши. Оба дерева отказались от сотрудничества.', a: '«Я спросил у ясеня»' },
+    { q: 'Трое представителей конного транспорта зимних месяцев осуществляют скоростную эвакуацию лирического героя в зону отрицательных температур.', a: '«Три белых коня»' },
+    { q: 'Женщина в селе приобрела пару водоплавающих птиц различных цветовых модификаций, которые впоследствии предприняли попытку укрыться в канаве.', a: '«Два весёлых гуся»' },
+    { q: 'Установлено, что до момента наступления полуночи осталось ровно триста секунд. Рекомендуется незамедлительно сформулировать личные цели и примириться с оппонентами.', a: '«Пять минут» (Людмила Гурченко)' },
+    { q: 'Атмосферные явления в виде летнего цветения деревьев сопровождаются экстремальным повышением температуры окружающей среды и аномально ярким лунным освещением.', a: '«Тополиный пух» (Иванушки International)' },
+    { q: 'Обнаружено скопление замёрзших атмосферных осадков в форме мелких белых крупинок, перемещающихся по замкнутой траектории над поверхностью земли.', a: '«Снег кружится»' },
+    { q: 'Гражданин сообщает, что ему наступила зрелая фаза совершеннолетия, и просит женскую аудиторию осуществлять тактильный контакт в любом месте, учитывая его возраст.', a: '«18 мне уже» (Руки Вверх!)' },
+    { q: 'В результате длительной переписки субъект подтверждает сохранение визуального образа своей пассии и констатирует таяние кристаллического водного массива между двумя индивидуумами.', a: '«Между нами тает лёд»' },
+    { q: 'Неоднократное повторение факта, что субъекту безразлична стоимость элитного курортного освещения в микрогосударстве на Лазурном берегу.', a: '«Солнце Монако»' },
+    { q: 'Экологическое заявление о безразличии к окружающей обстановке и готовности собирать лечебную флору в условиях повышенной фаунистической опасности в полночь.', a: '«Песня про зайцев» («А нам всё равно»)' },
+    { q: 'Информирование несовершеннолетней внучки зимнего чиновника о необходимости предоставить отчёт о местонахождении и текущем статусе дел.', a: '«Расскажи, Снегурочка, где была»' },
+    { q: 'Музыкальная группа отмечает полное отсутствие альтернатив в мире, превосходящих туристические походы с коллективом единомышленников.', a: '«Песня друзей» (Бременские музыканты)' },
+    { q: 'Фиксация факта приближения календарного события и выражение высокой степени уверенности в реализации ранее запланированных сновидений.', a: '«Новогодняя» (Дискотека Авария — «Новый год к нам мчится»)' },
+    { q: 'Неоднократное повторение факта, что на территории отдалённого участка суши отсутствуют признаки благоприятного климата, а его обитатели крайне неорганизованны.', a: '«Остров невезения» (Бриллиантовая рука)' },
+    { q: 'Зелёное насекомое из семейства прямокрылых размещается в травяном покрове и демонстрирует высокий уровень дружелюбия к представителям окружающей фауны.', a: '«В траве сидел кузнечик»' },
+    { q: 'Субъект констатирует, что при пролёте метеорологического явления белого цвета образуются небесные аналоги непарнокопытных млекопитающих.', a: '«Облака — белогривые лошадки»' },
+    { q: 'Лирический герой сообщает о внезапной потере заряда автономного элемента питания на фоне затяжного романтического кризиса.', a: '«Батарейка» (Жуки)' },
+    { q: 'Оперативное сообщение: зимние осадки в состоянии твёрдого кристаллического налёта зафиксированы непосредственно на линиях электропередачи.', a: '«Синий иней»' },
+    { q: 'Зафиксирован факт массового передвижения граждан в южном направлении сроком на одну календарную неделю с целью смены обстановки.', a: '«Комарово» (Игорь Скляр)' },
+    { q: 'Гражданин просит прекратить аудио-воспроизведение в ночное время и констатирует, что уровень громкости превышает нормативы соседнего жилища.', a: '«Юность» (Dabro)' },
+    { q: 'Субъект в панике объявляет, что его знакомые покинули место дислокации, и прогнозирует скорое наступление более благоприятного исторического периода.', a: '«Владивосток 2000» (Мумий Тролль)' },
+    { q: 'Сверхвысокая концентрация ягодных насаждений розово-красного оттенка вызывает у слушателя непреодолимую вращательную реакцию головы.', a: '«Ягода малинка» (Хабиб)' }
+  ],
+
+  criticReviews: [
+    { cat: '🎬 Фильм', q: '«Мужчина перепутал два совершенно разных города, зашёл в чужую квартиру со своим ключом и разрушил личную жизнь приличного человека с заливной рыбой. Логистика — ноль.»', a: '«Ирония судьбы, или С лёгким паром!»' },
+    { cat: '🍽️ Блюдо', q: '«Нарезали всё, что нашли в холодильнике, залили белым соусом и назвали это праздником. Горошек пытается сбежать. Одной ложки хватает, чтобы уснуть.»', a: 'Салат «Оливье»' },
+    { cat: '🎬 Фильм', q: '«Родители улетели в Париж и забыли дома ребёнка. Вместо того чтобы вызвать полицию, мальчик строит смертельные ловушки. Полное нарушение техники безопасности!»', a: '«Один дома»' },
+    { cat: '🧸 Мультик', q: '«Несовершеннолетний уезжает жить в деревню с бездомным котом и собакой, чтобы избежать контроля родителей. Местный почтальон явно превышает полномочия.»', a: '«Трое из Простоквашино»' },
+    { cat: '🍽️ Блюдо', q: '«Мясной бульон, который так сильно обиделся, что застыл в желе и трясётся, когда на него смотришь. Без хрена есть невозможно. Эстетика — спорная.»', a: 'Холодец (студень)' },
+    { cat: '🎬 Фильм', q: '«Студент-изобретатель нелегально открывает портал в XVI век, портит чужую стену и едва не оставляет страну без царя. Технадзор в шоке!»', a: '«Иван Васильевич меняет профессию»' },
+    { cat: '🍽️ Блюдо', q: '«Рыба, обёрнутая в овощи и майонез, словно у неё проблемы с отоплением. Кости попадаются чаще, чем сюрпризы.»', a: '«Селёдка под шубой»' },
+    { cat: '🎬 Фильм', q: '«Гражданин сломал руку, но зачем-то привёз домой контрабанду в гипсе. Всё закончилось рыбалкой, где рыба клевала подозрительно метко.»', a: '«Бриллиантовая рука»' },
+    { cat: '🧸 Мультик', q: '«Странное существо с огромными ушами приехало в ящике с цитрусовыми и дружит с рептилией, играющей на гармошке. Ветеринарных справок нет.»', a: '«Чебурашка и крокодил Гена»' },
+    { cat: '🎬 Фильм', q: '«Три абсолютно незнакомых человека поехали на шашлыки в лес, а потом устроили драку в милиции и спели песню про зайцев. Дисциплина отсутствует.»', a: '«Кавказская пленница»' },
+    { cat: '🍽️ Блюдо', q: '«Оранжевый фрукт, который чистится в два раза дольше, чем съедается. После него все пальцы липкие, а косточки встречаются внезапно.»', a: 'Мандарины' },
+    { cat: '🎬 Фильм', q: '«Сотрудник научного института весь фильм пытается подружиться со строгой начальницей с помощью статистических отчётов. Моды — на троечку.»', a: '«Служебный роман»' },
+    { cat: '🧸 Мультик', q: '«Волк бесконечно преследует зайца в разных общественных местах, постоянно портя казённое имущество. Ну, подожди — но наказания никакого!»', a: '«Ну, погоди!»' },
+    { cat: '🎬 Фильм', q: '«Работники дома культуры пытаются провести весёлый концерт, несмотря на строгого бюрократа с длинной лекцией. Лекцию я бы, кстати, дослушал.»', a: '«Карнавальная ночь»' },
+    { cat: '🍽️ Блюдо', q: '«Хрустящие кусочки теста с кремом, уложенные в опасную башню. При попытке откусить разлетается по всей комнате, как конфетти.»', a: 'Торт «Наполеон»' },
+    { cat: '🎬 Фильм', q: '«Два абсолютно одинаковых по виду человека в костюмах, а потом ещё один сбегает через окно. Вся интрига держится на шлеме и поговорке про зубы.»', a: '«Джентльмены удачи»' },
+    { cat: '🍽️ Блюдо', q: '«Крошечные рыбки, лежащие в масле плотнее, чем люди в автобусе в час пик. Зачем-то кладут на чёрный хлеб с огурцом.»', a: 'Бутерброды со шпротами' },
+    { cat: '🎬 Фильм', q: '«Трое туристов решили, что лучший способ провести зиму — устроить соревнование по похищению, но всё пошло по плану с варежками и усами.»', a: '«Операция «Ы» и другие приключения Шурика»' },
+    { cat: '🧸 Мультик', q: '«Снег, коньки и бесконечный спор двух лучших друзей, кто кого перехитрит в сугробе. Мороз явно работает на стороне сюжета.»', a: '«Зима в Простоквашино»' },
+    { cat: '🍽️ Блюдо', q: '«Слоёная конструкция из картошки, моркови и рыбных консервов, названная в честь цветка. Ни одного лепестка не обнаружено!»', a: 'Салат «Мимоза»' },
+    { cat: '🎬 Фильм', q: '«Мальчик поехал на странном поезде далеко на север только ради колокольчика и чашки горячего шоколада. Расписание — тайна!»', a: '«Полярный экспресс»' },
+    { cat: '🧸 Мультик', q: '«Вежливый синий енот поёт, что от улыбки станет всем светлей. Проверил на себе в понедельник утром — работает слабо.»', a: '«Крошка Енот»' },
+    { cat: '🍽️ Блюдо', q: '«Хлеб, намазанный маслом, сверху — десятки мелких оранжевых шариков, которые норовят скатиться прямо на праздничное платье.»', a: 'Бутерброд с красной икрой' },
+    { cat: '🎬 Фильм', q: '«Вся страна ищет одного сказочного дедушку и устраивает переполох из-за часов с кукушкой и волшебного сундука. Никаких инструкций!»', a: '«Морозко»' },
+    { cat: '🧸 Мультик', q: '«Маленький озорной житель крыши с пропеллером приходит в гости исключительно к варенью и улетает без счёта за электричество.»', a: '«Малыш и Карлсон»' },
+    { cat: '🎬 Фильм', q: '«Ворчливый ведущий прогноза погоды приезжает в маленький городок снимать репортаж и застревает в одном и том же зимнем дне. Сервис — хуже некуда!»', a: '«День сурка»' },
+    { cat: '🍽️ Блюдо', q: '«Двадцать минут стоишь над кастрюлей с красным бульоном, куда бросили половину огорода, и споришь, когда именно кидать чеснок и сметану.»', a: 'Борщ' },
+    { cat: '🎬 Фильм', q: '«Водитель грузовика внезапно влюбляется в сотрудницу бензоколонки, а всё действие держится на шутках про “хорошо, что не я” и роликовых коньках.»', a: '«Королева бензоколонки»' },
+    { cat: '🧸 Мультик', q: '«Зелёный великан живёт на болоте, просит всех не мешать и в итоге вынужден спасать принцессу в компании очень болтливого осла.»', a: '«Шрек»' },
+    { cat: '🍽️ Блюдо', q: '«Сладкий нежный крем под тонкой жжёной сахарной корочкой. Пытаешься пробить ложкой, а оно хрустит на всю кухню.»', a: 'Крем-брюле' },
+    { cat: '🎬 Фильм', q: '«Гениальный учёный с растрёпанными волосами и школьник переделали спортивную машину в календарь. Правила дорожного движения — не соблюдаются!»', a: '«Назад в будущее»' },
+    { cat: '🧸 Мультик', q: '«Крупный любитель мёда застревает в узком проходе чужого дома из-за чрезмерного гостеприимства. Вентиляция и двери не по ГОСТу.»', a: '«Винни-Пух»' }
+  ],
+
+  promptCaptions: [
+    '«Когда зашёл на кухню за водой, а очнулся с бутербродом»',
+    '«Моё лицо 1 января в 11:00, когда кто-то предлагает погулять»',
+    '«Я не лежу, я горизонтально контролирую ситуацию»',
+    '«Официальная версия для семьи vs как было на самом деле»',
+    '«Когда пытаешься понять, какой сегодня день недели»',
+    '«Настроение: нарядный, но в тапочках»',
+    '«Тот самый друг, который сказал "я на пять минут"»',
+    '«Кот наблюдает, как мы вешаем гирлянду на 2 метра выше его прыжка»',
+    '«Когда мама сказала "не трогай, это на Новый год"»',
+    '«Я в 23:55: "Ну всё, с понедельника новая жизнь!"»',
+    '«Переговоры с будильником на 9 января»',
+    '«Когда все спорят, какой фильм включить, и ты просто ешь мандарин»',
+    '«Эксперт по холодцу высшего разряда»',
+    '«В поисках потерянной крышки от контейнера»',
+    '«Улыбаемся и машем, будто мы не съели все конфеты»',
+    '«Вид из окна: зима. Вид изнутри: чай и плед»',
+    '«Я не опоздал, я эффектно растянул интригу вечера»',
+    '«Когда фотограф сказал "ведите себя естественно"»',
+    '«Совет директоров по салатам единогласно одобрил добавку»',
+    '«Режим "энергосбережение" продлится до 12 января»',
+    '«Когда пытаешься вспомнить, кому обещал подарить этот пакет»',
+    '«Тот самый взгляд, когда слышишь слово "тортик"»',
+    '«Я и моя совесть перед последним кусочком пиццы»',
+    '«Официальный представитель диванных войск»',
+    '«Семейная дипломатия: кто первый пойдёт за водой на кухню»',
+    '«Год Красной Огненной Козы начался по-домашнему ярко!»',
+    '«Доказательство того, что взрослые — это просто дети с доступом к холодильнику»',
+    '«Редкий кадр: все одновременно смотрят в одну сторону»',
+    '«Настроение: составлять список дел на 2027 и тут же отложить до понедельника»',
+    '«Тонкий намёк вселенной, что пора ставить чайник»',
+    '«Когда шутка зашла настолько хорошо, что её оценил весь стол»',
+    '«Идеальный баланс между “пора домой” и “а давайте ещё один тост”»'
+  ],
+
+  droneVocab: [
+    'Оливье', 'Гирлянда', 'Куранты', 'Мандарин', 'Холодец', 'Шампанское',
+    'Серпантин', 'Валенок', 'Сосулька', 'Снегурочка', 'Плед', 'Котлета',
+    'Шпроты', 'Ёлка', 'Фейерверк', 'Бенгальский', 'Пульт', 'Варежка',
+    'Имбирь', 'Карамель', 'Снеговик', 'Хлопушка', 'Мимоза', 'Корица',
+    'Шоколад', 'Пряник', 'Снежинка', 'Салют', 'Сугроб', 'Угли',
+    'Тарталетка', 'Камин', 'Мороз', 'Икра', 'Бутерброд', 'Колокольчик',
+    'Козинаки', 'Глинтвейн', 'Снегопад', 'Балкон', 'Фондю', 'Карусель',
+    'Меренга', 'Микроволновка', 'Кукуруза', 'Коридор', 'Свеча', 'Апельсин'
+  ],
+
+  frameScenarios: [
+    { title: '«Три богатыря» (В. Васнецов)', desc: 'Трое встают плечом к плечу, смотрят вдаль из-под ладони. У одного вместо копья — швабра или ложка.' },
+    { title: '«Иван Васильевич меняет профессию»', desc: 'Один восседает как царь с «державой» (мандарином), второй в ужасе прикладывает руку ко лбу.' },
+    { title: '«Бриллиантовая рука» — «Не виноватая я!»', desc: 'Один драматично падает на диван, второй разводит руками с максимально невинным видом.' },
+    { title: '«Кричащий кот за столом» (мем)', desc: 'Двое гневно указывают пальцем на одного «кота», который сидит с тарелкой салата и невозмутимо щурится.' },
+    { title: '«Тайная вечеря» — новогодняя версия', desc: 'Все садятся по одну сторону стола, смотрят в камеру и тянутся к главной миске в центре.' },
+    { title: '«Титаник» на носу корабля', desc: 'Один стоит впереди, раскинув руки, второй держит сзади. Остальные изображают ветер салфетками.' },
+    { title: '«Один дома» (крик Кевина)', desc: 'Один человек крупным планом хватает себя за щёки с криком, остальные сзади строят смешные гримасы воров.' },
+    { title: '«Постер блокбастера 90-х»', desc: 'Все стоят спиной друг к другу, скрестив руки, смотрят в камеру максимально сурово (в руках — ложки и чашки).' },
+    { title: '«Семейное фото из 1995 года»', desc: 'Замрите так, будто на стене висит ковёр: серьёзные лица, руки на коленях, один человек смотрит мимо камеры.' },
+    { title: '«За секунду до боя курантов»', desc: 'Один тянется к воображаемой кнопке, двое машут салфетками, остальные пытаются успеть загадать желание.' }
+  ]
+};
+
+/* =========================================================================
+   AUDIO FX (Web Audio API — zero external files)
+   ========================================================================= */
+const AudioFX = {
+  ctx: null,
+  enabled: true,
+  ensure() {
+    if (!this.enabled) return null;
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq, dur = 0.12, type = 'sine', vol = 0.14, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  },
+  tick() { this.tone(880, 0.06, 'triangle', 0.12); },
+  switchRound() {
+    this.tone(523.25, 0.09, 'sine', 0.11, 0);
+    this.tone(659.25, 0.12, 'sine', 0.11, 0.07);
+  },
+  chime() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => {
+      this.tone(n, 0.55, 'triangle', 0.16, i * 0.14);
+      this.tone(n * 2, 0.35, 'sine', 0.06, i * 0.14);
+    });
+  },
+  evidence() {
+    this.tone(440, 0.16, 'sawtooth', 0.09, 0);
+    this.tone(554.37, 0.18, 'sawtooth', 0.09, 0.12);
+    this.tone(659.25, 0.32, 'triangle', 0.14, 0.24);
+  },
+  fanfare() {
+    const seq = [
+      [523.25, 0.14, 0], [659.25, 0.14, 0.13], [783.99, 0.14, 0.26],
+      [1046.5, 0.45, 0.4], [783.99, 0.16, 0.6], [1046.5, 0.65, 0.78]
+    ];
+    seq.forEach(([f, d, t]) => {
+      this.tone(f, d, 'triangle', 0.15, t);
+      this.tone(f * 0.5, d, 'sine', 0.08, t);
+    });
+  },
+  shutter() {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const bufferSize = ctx.sampleRate * 0.09;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.28;
+    noise.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start();
+    this.tone(180, 0.08, 'square', 0.06, 0);
+  },
+  buzzer() {
+    this.tone(190, 0.18, 'sawtooth', 0.16, 0);
+    this.tone(145, 0.22, 'sawtooth', 0.16, 0.17);
+    this.tone(105, 0.36, 'sawtooth', 0.18, 0.35);
+  }
+};
+
+/* =========================================================================
+   SNOW & GOLDEN SPARKLES CANVAS (adapted for light festive background)
+   ========================================================================= */
+const Snow = {
+  canvas: null,
+  ctx: null,
+  flakes: [],
+  running: true,
+  init() {
+    this.canvas = document.getElementById('snowCanvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    this.flakes = Array.from({ length: 80 }, () => this.makeFlake(true));
+    this.loop();
+  },
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+  makeFlake(randomY = false) {
+    const isGold = Math.random() < 0.32;
+    return {
+      x: Math.random() * window.innerWidth,
+      y: randomY ? Math.random() * window.innerHeight : -10,
+      r: isGold ? 1.4 + Math.random() * 2.4 : 2.0 + Math.random() * 3.2,
+      vy: 0.4 + Math.random() * 1.0,
+      vx: -0.3 + Math.random() * 0.6,
+      alpha: isGold ? 0.38 + Math.random() * 0.42 : 0.45 + Math.random() * 0.45,
+      color: isGold ? '217, 155, 22' : '255, 255, 255',
+      wobble: Math.random() * Math.PI * 2
+    };
+  },
+  setEnabled(on) {
+    this.running = on;
+    this.canvas.classList.toggle('hidden', !on);
+  },
+  loop() {
+    if (this.running) {
+      const ctx = this.ctx;
+      const w = this.canvas.width;
+      const h = this.canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of this.flakes) {
+        f.wobble += 0.014;
+        f.x += f.vx + Math.sin(f.wobble) * 0.3;
+        f.y += f.vy;
+        if (f.y > h + 8) Object.assign(f, this.makeFlake(false));
+        if (f.x > w + 10) f.x = -10;
+        if (f.x < -10) f.x = w + 10;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${f.color}, ${f.alpha})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(() => this.loop());
+  }
+};
+
+/* =========================================================================
+   FIREWORKS CANVAS (zero external files, pure JS)
+   ========================================================================= */
+const Fireworks = {
+  canvas: null,
+  ctx: null,
+  particles: [],
+  running: false,
+  init() {
+    this.canvas = document.getElementById('fireworksCanvas');
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    this.loop();
+  },
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
+  burst(x, y, colorCount = 4) {
+    const colors = ['#F5C542', '#D92B3A', '#E66424', '#B71C2C', '#FFE494', '#FFFFFF'];
+    const particleCount = 120;
+    for (let i = 0; i < particleCount; i++) {
+      const angle = (Math.PI * 2 * i) / particleCount;
+      const speed = 2 + Math.random() * 6;
+      this.particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1.0,
+        decay: 0.015 + Math.random() * 0.02,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 2 + Math.random() * 3
+      });
+    }
+    // trailing sparks
+    for (let i = 0; i < 20; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 8;
+      this.particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1.0,
+        decay: 0.02 + Math.random() * 0.03,
+        color: '#FFFFFF',
+        size: 1 + Math.random() * 2
+      });
+    }
+    AudioFX.chime();
+  },
+  confetti() {
+    const colors = ['#F5C542', '#D92B3A', '#E66424', '#B71C2C', '#FFE494', '#FFFFFF', '#2B8A65'];
+    for (let i = 0; i < 140; i++) {
+      this.particles.push({
+        x: window.innerWidth * (0.2 + Math.random() * 0.6),
+        y: -10 - Math.random() * 100,
+        vx: (Math.random() - 0.5) * 2,
+        vy: 3 + Math.random() * 6,
+        life: 1.0,
+        decay: 0.008 + Math.random() * 0.015,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 4 + Math.random() * 6,
+        shape: Math.random() > 0.5 ? 'rect' : 'circle'
+      });
+    }
+  },
+  loop() {
+    if (this.running) {
+      const ctx = this.ctx;
+      const w = this.canvas.width;
+      const h = this.canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.15; // gravity
+        p.vx *= 0.96;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          ctx.fillRect(p.x, p.y, p.size, p.size * 1.6);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(() => this.loop());
+  },
+  setEnabled(on) {
+    this.running = on;
+  }
+};
+
+/* =========================================================================
+   STATE & LOCALSTORAGE
+   ========================================================================= */
+const STORAGE_KEY = 'family_tv_2027_state_v1';
+
+const defaultState = () => ({
+  teams: [
+    { id: 't1', name: 'Снежинки', score: 0 },
+    { id: 't2', name: 'Мандарины', score: 0 },
+    { id: 't3', name: 'Оливье-Тим', score: 0 }
+  ],
+  played: {},
+  catchRecords: [],
+  cupRecords: [],
+  snow: true,
+  sound: true
+});
+
+let State = defaultState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      State = Object.assign(defaultState(), parsed);
+      if (!Array.isArray(State.teams) || !State.teams.length) State.teams = defaultState().teams;
+      if (!Array.isArray(State.catchRecords)) State.catchRecords = [];
+      if (!Array.isArray(State.cupRecords)) State.cupRecords = [];
+      if (!State.played || typeof State.played !== 'object') State.played = {};
+    }
+  } catch (e) { State = defaultState(); }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(State)); } catch (e) {}
+}
+
+/* =========================================================================
+   CLOCK & COUNTDOWN TO 2027
+   ========================================================================= */
+const TARGET_2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
+function pad2(n) { return String(Math.floor(n)).padStart(2, '0'); }
+
+function updateClocks() {
+  const now = new Date();
+  const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  const topNow = document.getElementById('topClockNow');
+  if (topNow) topNow.textContent = timeStr;
+  const pauseClock = document.getElementById('pauseBigClock');
+  if (pauseClock) pauseClock.textContent = timeStr;
+
+  const diff = TARGET_2027 - now.getTime();
+  const topCd = document.getElementById('topClockCd');
+  const pCdTitle = document.getElementById('pauseCdTitle');
+  const pCdVal = document.getElementById('pauseCdVal');
+
+  if (diff <= 0) {
+    topCd.textContent = '🎉 С новым 2027!';
+    pCdTitle.textContent = 'УРА! СВЕРШИЛОСЬ!';
+    pCdVal.textContent = '🎉 С новым 2027! 🎉';
+  } else {
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hrs = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const text = days > 0
+      ? `${days} д ${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`
+      : `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`;
+    topCd.textContent = `До 2027: ${text}`;
+    pCdTitle.textContent = 'ДО НОВОГО 2027 ГОДА ОСТАЛОСЬ';
+    pCdVal.textContent = text;
+  }
+}
+
+/* =========================================================================
+   TIMER ENGINE (shared for games)
+   ========================================================================= */
+const GameTimer = {
+  duration: 30,
+  left: 30,
+  running: false,
+  interval: null,
+  onTick: null,
+  onFinish: null,
+  set(seconds, onTick, onFinish) {
+    this.stop();
+    this.duration = seconds;
+    this.left = seconds;
+    this.onTick = onTick || null;
+    this.onFinish = onFinish || null;
+    this.render();
+  },
+  start() {
+    if (this.running) return;
+    if (this.left <= 0) this.left = this.duration;
+    this.running = true;
+    this.interval = setInterval(() => {
+      this.left = Math.max(0, this.left - 1);
+      if (this.left <= 5 && this.left > 0) AudioFX.tick();
+      this.render();
+      if (this.onTick) this.onTick(this.left, this.duration);
+      if (this.left <= 0) {
+        this.stop();
+        AudioFX.chime();
+        if (this.onFinish) this.onFinish();
+      }
+    }, 1000);
+    this.render();
+  },
+  pause() {
+    this.running = false;
+    clearInterval(this.interval);
+    this.interval = null;
+    this.render();
+  },
+  stop() {
+    this.running = false;
+    clearInterval(this.interval);
+    this.interval = null;
+  },
+  reset() {
+    this.stop();
+    this.left = this.duration;
+    this.render();
+    if (this.onTick) this.onTick(this.left, this.duration);
+  },
+  toggle() {
+    if (this.running) this.pause();
+    else this.start();
+  },
+  render() {
+    const el = document.getElementById('activeTimerVal');
+    if (el) {
+      const m = Math.floor(this.left / 60);
+      const s = this.left % 60;
+      el.textContent = m > 0 ? `${m}:${pad2(s)}` : `${pad2(s)}с`;
+      el.classList.toggle('urgent', this.left <= 5 && this.left > 0);
+    }
+    const btn = document.getElementById('activeTimerBtn');
+    if (btn) btn.textContent = this.running ? '⏸ Пауза' : '▶ Старт';
+  }
+};
+
+/* =========================================================================
+   PAUSE SCREEN CONTROLLER
+   ========================================================================= */
+const PauseUI = {
+  newsIdx: 0,
+  taskIdx: 0,
+  prophecyIdx: 0,
+  progress: 0,
+  breakLeft: 0,
+  breakInt: null,
+
+  init() {
+    this.newsIdx = Math.floor(Math.random() * DATA.pauseNews.length);
+    this.taskIdx = Math.floor(Math.random() * DATA.pauseTasks.length);
+    this.prophecyIdx = Math.floor(Math.random() * DATA.pauseProphecies.length);
+    this.render();
+    setInterval(() => {
+      if (App.currentScreen !== 'pause') return;
+      this.progress += 2;
+      if (this.progress >= 100) {
+        this.progress = 0;
+        this.newsIdx = (this.newsIdx + 1) % DATA.pauseNews.length;
+        this.renderNews();
+        // задание и предсказание меняются по очереди, каждое раз в 24 секунды
+        this.turn = !this.turn;
+        const [list, idx, render] = this.turn
+          ? ['pauseTasks', 'taskIdx', 'renderTask']
+          : ['pauseProphecies', 'prophecyIdx', 'renderProphecy'];
+        this[idx] = (this[idx] + 1) % DATA[list].length;
+        this[render]();
+      }
+      const bar = document.getElementById('pauseNewsBar');
+      if (bar) bar.style.width = this.progress + '%';
+      // у задания и предсказания цикл вдвое длиннее, чем у новостей
+      const half = this.progress / 2;
+      const taskBar = document.getElementById('pauseTaskBar');
+      const prophecyBar = document.getElementById('pauseProphecyBar');
+      if (taskBar) taskBar.style.width = (this.turn ? half : 50 + half) + '%';
+      if (prophecyBar) prophecyBar.style.width = (this.turn ? 50 + half : half) + '%';
+    }, 240);
+  },
+  render() { this.renderNews(); this.renderTask(); this.renderProphecy(); },
+  renderNews() { const el = document.getElementById('pauseNewsText'); if (el) el.textContent = DATA.pauseNews[this.newsIdx]; },
+  renderTask() { const el = document.getElementById('pauseTaskText'); if (el) el.textContent = DATA.pauseTasks[this.taskIdx]; },
+  renderProphecy() { const el = document.getElementById('pauseProphecyText'); if (el) el.textContent = DATA.pauseProphecies[this.prophecyIdx]; },
+  nextNews() {
+    this.progress = 0;
+    this.newsIdx = (this.newsIdx + 1) % DATA.pauseNews.length;
+    this.renderNews();
+    const bar = document.getElementById('pauseNewsBar');
+    if (bar) bar.style.width = '0%';
+    AudioFX.switchRound();
+  },
+  startBreakTimer(mins) {
+    this.stopBreakTimer();
+    this.breakLeft = mins * 60;
+    this.renderBreak();
+    AudioFX.switchRound();
+    this.breakInt = setInterval(() => {
+      this.breakLeft--;
+      if (this.breakLeft <= 5 && this.breakLeft > 0) AudioFX.tick();
+      this.renderBreak();
+      if (this.breakLeft <= 0) {
+        this.stopBreakTimer();
+        AudioFX.chime();
+        App.toast('⏰ Перерыв окончен! Возвращаемся к столу!');
+      }
+    }, 1000);
+  },
+  stopBreakTimer() {
+    clearInterval(this.breakInt);
+    this.breakInt = null;
+    this.breakLeft = 0;
+    this.renderBreak();
+  },
+  renderBreak() {
+    const el = document.getElementById('breakTimerDisplay');
+    if (!el) return;
+    const m = Math.floor(this.breakLeft / 60);
+    const s = this.breakLeft % 60;
+    el.textContent = `${pad2(m)}:${pad2(s)}`;
+    el.classList.toggle('urgent', this.breakLeft > 0 && this.breakLeft <= 10);
+  }
+};
+
+/* =========================================================================
+   APP CORE & ROUTER
+   ========================================================================= */
+const App = {
+  currentScreen: 'menu',
+  currentGameId: null,
+  confirmCallback: null,
+  photoInt: null,
+  photoLeft: 0,
+
+  gs: {
+    slang: { mode: 'modern', idx: 0, showAns: false },
+    court: { idx: 0, clues: [null, null, null], cluePool: [] },
+    temp: { mode: 'majority', idx: 0 },
+    karaoke: { tab: 'lines', era: '60-80', idx: 0, neuroIdx: 0, showAns: false },
+    critic: { filter: 'all', idx: 0, showAns: false },
+    prompt: { idx: 0, images: [], imgIdx: 0, zoom: 1, showCap: true },
+    drone: { words: null, elapsedMs: 0, running: false, interval: null, startTs: 0, penalties: 0 },
+    frame: { idx: 0, images: [], imgIdx: 0 },
+    catch: { phase: 'idle', startTs: 0, elapsedMs: 0, raf: null, lastResult: null },
+    cup: { lastDisq: false }
+  },
+
+  init() {
+    loadState();
+    State.snow = true;
+    State.sound = true;
+    Snow.init();
+    Snow.setEnabled(true);
+    Fireworks.init();
+    AudioFX.enabled = true;
+    this.renderMenu();
+    this.renderScoreboard();
+    PauseUI.init();
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    this.bindKeys();
+  },
+
+  syncToggles() {},
+  toggleSnow() {},
+  toggleSound() {},
+  toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  },
+
+  toast(msg) {
+    const box = document.getElementById('toastBox');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2800);
+  },
+
+  fireworks(kind = 'burst') {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (kind === 'burst') {
+      Fireworks.burst(w * 0.3, h * 0.35);
+      setTimeout(() => Fireworks.burst(w * 0.7, h * 0.4), 180);
+      setTimeout(() => Fireworks.burst(w * 0.5, h * 0.25), 360);
+      setTimeout(() => Fireworks.burst(w * 0.8, h * 0.55), 540);
+      setTimeout(() => Fireworks.burst(w * 0.2, h * 0.6), 720);
+    } else if (kind === 'confetti') {
+      Fireworks.confetti();
+    }
+  },
+
+  showConfirm(title, text, onOk) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmText').textContent = text;
+    this.confirmCallback = onOk;
+    document.getElementById('confirmModal').classList.add('open');
+    document.getElementById('confirmOkBtn').onclick = () => {
+      const cb = this.confirmCallback;
+      this.closeConfirm();
+      if (cb) cb();
+    };
+  },
+
+  closeConfirm() {
+    document.getElementById('confirmModal').classList.remove('open');
+    this.confirmCallback = null;
+  },
+
+  confirmResetAll() {
+    this.showConfirm(
+      'Сбросить весь вечер?',
+      'Будут обнулены очки команд, отметки сыгранных игр, рекорды «20.27» и «Точки невозврата».',
+      () => {
+        State = defaultState();
+        saveState();
+        Snow.setEnabled(State.snow);
+        AudioFX.enabled = State.sound;
+        this.syncToggles();
+        this.renderMenu();
+        this.renderScoreboard();
+        this.toast('✨ Всё сброшено. Готовы к новому вечеру!');
+      }
+    );
+  },
+
+  toggleScoreDrawer(force) {
+    const dr = document.getElementById('scoreDrawer');
+    const open = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+    dr.classList.toggle('open', open);
+    if (open) this.renderScoreboard();
+  },
+
+  renderScoreboard() {
+    const list = document.getElementById('teamsList');
+    const maxScore = Math.max(...State.teams.map(t => t.score), 1);
+    list.innerHTML = State.teams.map(t => {
+      const isLeader = t.score === maxScore && t.score > 0;
+      return `
+        <div class="team-row ${isLeader ? 'leader' : ''}">
+          <div class="team-row-top">
+            <input class="team-name-input" value="${escapeHtml(t.name)}" onchange="App.renameTeam('${t.id}', this.value)" />
+            <div class="team-score-val">${t.score}</div>
+          </div>
+          <div class="team-controls">
+            <button class="btn btn-danger btn-sm" onclick="App.addScore('${t.id}', -1)">−1</button>
+            <button class="btn btn-pine btn-sm" onclick="App.addScore('${t.id}', 1)">+1</button>
+            <button class="btn btn-gold btn-sm" onclick="App.addScore('${t.id}', 5)">+5</button>
+            ${State.teams.length > 1 ? `<button class="btn btn-sm team-del" title="Удалить команду" onclick="App.delTeam('${t.id}')">🗑</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    const leader = [...State.teams].sort((a, b) => b.score - a.score)[0];
+    if (leader && leader.score > 0) {
+      // Scoreboard is always visible in the side panel
+    }
+  },
+
+  renameTeam(id, name) {
+    const t = State.teams.find(x => x.id === id);
+    if (t) { t.name = name.trim() || 'Команда'; saveState(); this.renderScoreboard(); }
+  },
+
+  addScore(id, delta) {
+    const t = State.teams.find(x => x.id === id);
+    if (!t) return;
+    t.score = Math.max(0, t.score + delta);
+    saveState();
+    this.renderScoreboard();
+    if (delta >= 5) AudioFX.fanfare();
+    else AudioFX.switchRound();
+  },
+
+  addTeam() {
+    State.teams.push({ id: 't' + Date.now(), name: `Команда ${State.teams.length + 1}`, score: 0 });
+    saveState();
+    this.renderScoreboard();
+  },
+
+  delTeam(id) {
+    State.teams = State.teams.filter(x => x.id !== id);
+    saveState();
+    this.renderScoreboard();
+  },
+
+  go(screen, gameId = null) {
+    GameTimer.stop();
+    this.stopDroneWatch();
+    this.stopCatchLoop();
+    this.cancelPhotoCountdown();
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + screen).classList.add('active');
+    this.currentScreen = screen;
+
+    if (screen === 'menu') {
+      this.currentGameId = null;
+      this.renderMenu();
+    } else if (screen === 'pause') {
+      this.currentGameId = null;
+      PauseUI.render();
+      AudioFX.switchRound();
+    } else if (screen === 'game' && gameId) {
+      this.currentGameId = gameId;
+      AudioFX.switchRound();
+      this.renderGame(gameId);
+    }
+    document.getElementById('stage').scrollTop = 0;
+  },
+
+  togglePlayed(gameId) {
+    State.played[gameId] = !State.played[gameId];
+    saveState();
+    if (State.played[gameId]) {
+      AudioFX.fanfare();
+      this.fireworks('confetti');
+      this.toast('✅ Конкурс отмечен как сыгранный!');
+    }
+    this.renderMenu();
+    if (this.currentScreen === 'game' && this.currentGameId === gameId) this.renderGame(gameId);
+  },
+
+  renderMenu() {
+    const playedCount = Object.values(State.played).filter(Boolean).length;
+    document.getElementById('menuPlayedCount').textContent = `${playedCount} / 10`;
+    const grid = document.getElementById('gamesGrid');
+    grid.innerHTML = GAMES_META.map(g => {
+      const isPlayed = !!State.played[g.id];
+      return `
+        <article class="game-card ${isPlayed ? 'played' : ''}" onclick="App.go('game', '${g.id}')">
+          <div>
+            <div class="game-card-top">
+              <div class="game-num">${g.num}</div>
+              <div class="game-emoji">${g.emoji}</div>
+            </div>
+            <h2 style="margin-top:12px;">${g.title}</h2>
+            <p style="margin-top:8px;">${g.desc}</p>
+          </div>
+          <div class="game-card-tags">
+            ${g.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          </div>
+        </article>
+      `;
+    }).join('');
+  },
+
+  gameHeaderHtml(meta, rulesHtml) {
+    const isPlayed = !!State.played[meta.id];
+    return `
+      <div class="game-header">
+        <div class="game-header-left">
+          <div class="game-kicker">КОНКУРС №${meta.num} • ${meta.emoji}</div>
+          <h1 class="game-title">${meta.title}</h1>
+          <div class="game-rules">${rulesHtml}</div>
+        </div>
+        <div class="game-header-right">
+          <button class="btn ${isPlayed ? 'btn-pine' : ''}" onclick="App.togglePlayed('${meta.id}')">
+            ${isPlayed ? '✓ Сыграно' : '○ Отметить как сыграно'}
+          </button>
+          <button class="btn" onclick="App.go('menu')">← В меню</button>
+        </div>
+      </div>
+    `;
+  },
+
+  timerWidgetHtml() {
+    return `
+      <div class="timer-widget">
+        <span style="font-size:20px;">⏱</span>
+        <span class="timer-val" id="activeTimerVal">30с</span>
+        <button class="btn btn-gold btn-sm" id="activeTimerBtn" onclick="GameTimer.toggle()">▶ Старт</button>
+        <button class="btn btn-sm" onclick="GameTimer.reset()" title="Сброс таймера">↺</button>
+      </div>
+    `;
+  },
+
+  renderGame(id) {
+    const meta = GAMES_META.find(g => g.id === id);
+    const box = document.getElementById('gameContainer');
+    GameTimer.stop();
+
+    if (id === 'slang') this.renderSlang(box, meta);
+    else if (id === 'court') this.renderCourt(box, meta);
+    else if (id === 'temp') this.renderTemp(box, meta);
+    else if (id === 'karaoke') this.renderKaraoke(box, meta);
+    else if (id === 'critic') this.renderCritic(box, meta);
+    else if (id === 'prompt') this.renderPrompt(box, meta);
+    else if (id === 'drone') this.renderDrone(box, meta);
+    else if (id === 'frame') this.renderFrame(box, meta);
+    else if (id === 'catch') this.renderCatch(box, meta);
+    else if (id === 'cup') this.renderCup(box, meta);
+  },
+
+  /* ---------- 1. SLANG ---------- */
+  renderSlang(box, meta) {
+    const s = this.gs.slang;
+    const list = s.mode === 'modern' ? DATA.slangModern : DATA.slangRetro;
+    const item = list[s.idx % list.length];
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Два режима: новый сленг и ретро-словечки. У вас 30 секунд на объяснение!')}
+      <div class="mode-tabs">
+        <button class="mode-tab ${s.mode === 'modern' ? 'active' : ''}" onclick="App.gs.slang.mode='modern'; App.gs.slang.idx=0; App.gs.slang.showAns=false; AudioFX.switchRound(); App.renderGame('slang');">🔥 Новый сленг</button>
+        <button class="mode-tab ${s.mode === 'retro' ? 'active' : ''}" onclick="App.gs.slang.mode='retro'; App.gs.slang.idx=0; App.gs.slang.showAns=false; AudioFX.switchRound(); App.renderGame('slang');">📻 Ретро-словечки</button>
+      </div>
+      <div class="game-body">
+        <div class="tv-card">
+          <div class="card-counter">${(s.idx % list.length) + 1} / ${list.length}</div>
+          <div class="card-badge-right">${s.mode === 'modern' ? 'Новый сленг' : 'Ретро'}</div>
+          <div class="card-main-text">«${escapeHtml(item.q)}»</div>
+          <div class="answer-box ${s.showAns ? '' : 'hidden'}">💡 ${escapeHtml(item.a)}</div>
+        </div>
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Предыдущее</button>
+            <button class="btn btn-gold" onclick="App.revealAnswer()">${s.showAns ? '🙈 Скрыть ответ' : '👁 Показать ответ (Enter)'}</button>
+            <button class="btn" onclick="App.nextCard()">Следующее →</button>
+          </div>
+          ${this.timerWidgetHtml()}
+        </div>
+      </div>
+    `;
+    GameTimer.set(30);
+  },
+
+  /* ---------- 2. COURTROOM ---------- */
+  renderCourt(box, meta) {
+    const s = this.gs.court;
+    if (!s.cluePool.length) s.cluePool = shuffle([...DATA.courtClues]);
+    const item = DATA.courtCases[s.idx % DATA.courtCases.length];
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Обвиняемый оправдывается 45 секунд. Каждые 15 секунд автоматически и со звуком всплывает новая неожиданная улика — вплетите её в речь!')}
+      <div class="court-banner">👨‍⚖️ Судьи вечера: выносят шуточный приговор и вручают очки за артистизм!</div>
+      <div class="game-body" style="margin-top:14px;">
+        <div class="tv-card" style="justify-content:space-between; padding:28px 36px;">
+          <div class="card-counter">ДЕЛО №${(s.idx % DATA.courtCases.length) + 1} / ${DATA.courtCases.length}</div>
+          <div class="card-main-text quote" style="margin-top:34px;">${escapeHtml(item)}</div>
+          <div class="clues-grid">
+            ${[0, 1, 2].map(i => {
+              const txt = s.clues[i];
+              return `
+                <div class="clue-slot ${txt ? 'revealed' : ''}" id="clueSlot${i}">
+                  <div class="clue-slot-lbl">УЛИКА ${i + 1} ${i === 0 ? '(сразу / 44с)' : i === 1 ? '(на 30с)' : '(на 15с)'}</div>
+                  <div class="clue-slot-text">${txt ? escapeHtml(txt) : 'Появится по таймеру…'}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Пред. дело</button>
+            <button class="btn btn-crimson" onclick="App.courtNextClue()">🚨 Вбросить улику сейчас</button>
+            <button class="btn" onclick="App.nextCard()">След. дело →</button>
+          </div>
+          ${this.timerWidgetHtml()}
+        </div>
+      </div>
+    `;
+    GameTimer.set(45, (left) => {
+      if (left === 44 && !s.clues[0]) App.courtRevealSlot(0);
+      if (left === 30 && !s.clues[1]) App.courtRevealSlot(1);
+      if (left === 15 && !s.clues[2]) App.courtRevealSlot(2);
+    }, () => {
+      App.toast('⚖️ Время вышло! Судьи выносят приговор!');
+    });
+  },
+
+  courtRevealSlot(slotIdx) {
+    const s = this.gs.court;
+    if (!s.cluePool.length) s.cluePool = shuffle([...DATA.courtClues]);
+    const clue = s.cluePool.pop();
+    s.clues[slotIdx] = clue;
+    const el = document.getElementById('clueSlot' + slotIdx);
+    if (el) {
+      el.classList.add('revealed');
+      el.querySelector('.clue-slot-text').textContent = clue;
+    }
+    AudioFX.evidence();
+  },
+
+  courtNextClue() {
+    const s = this.gs.court;
+    const empty = s.clues.findIndex(x => !x);
+    if (empty !== -1) this.courtRevealSlot(empty);
+    else this.courtRevealSlot(Math.floor(Math.random() * 3));
+  },
+
+  /* ---------- 3. TEMPERATURE ---------- */
+  renderTemp(box, meta) {
+    const s = this.gs.temp;
+    const list = DATA.tempQuestions;
+    const item = list[s.idx % list.length];
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'У этого вопроса нет единственно правильного ответа. За 30 секунд запишите свой вариант на бумаге и сравните с остальными!')}
+      <div class="mode-tabs">
+        <button class="mode-tab ${s.mode === 'majority' ? 'active' : ''}" onclick="App.gs.temp.mode='majority'; AudioFX.switchRound(); App.renderGame('temp');">👥 Совпасть с большинством</button>
+        <button class="mode-tab ${s.mode === 'elders' ? 'active' : ''}" onclick="App.gs.temp.mode='elders'; AudioFX.switchRound(); App.renderGame('temp');">🧠 В голове у судьи</button>
+      </div>
+      <div class="game-body">
+        <div class="tv-card">
+          <div class="card-counter">${(s.idx % list.length) + 1} / ${list.length}</div>
+          <div class="card-badge-right">${s.mode === 'majority' ? 'Цель: совпасть с большинством' : 'Цель: угадать ответ судьи'}</div>
+          <div class="card-main-text quote">${escapeHtml(item)}</div>
+          <div class="card-sub-text">📝 Пишем на листочках молча. По сигналу — одновременно показываем!</div>
+        </div>
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Предыдущий вопрос</button>
+            <button class="btn" onclick="App.nextCard()">Следующий вопрос →</button>
+          </div>
+          ${this.timerWidgetHtml()}
+        </div>
+      </div>
+    `;
+    GameTimer.set(30);
+  },
+
+  /* ---------- 4. KARAOKE ---------- */
+  renderKaraoke(box, meta) {
+    const s = this.gs.karaoke;
+    let bodyHtml = '';
+    if (s.tab === 'lines') {
+      const list = DATA.karaokeLines[s.era];
+      const item = list[s.idx % list.length];
+      bodyHtml = `
+        <div class="mode-tabs" style="margin-top:-6px;">
+          <button class="mode-tab ${s.era === '60-80' ? 'active' : ''}" onclick="App.gs.karaoke.era='60-80'; App.gs.karaoke.idx=0; App.gs.karaoke.showAns=false; App.renderGame('karaoke');">60–80-е</button>
+          <button class="mode-tab ${s.era === '90-00' ? 'active' : ''}" onclick="App.gs.karaoke.era='90-00'; App.gs.karaoke.idx=0; App.gs.karaoke.showAns=false; App.renderGame('karaoke');">90–00-е</button>
+          <button class="mode-tab ${s.era === '10-20' ? 'active' : ''}" onclick="App.gs.karaoke.era='10-20'; App.gs.karaoke.idx=0; App.gs.karaoke.showAns=false; App.renderGame('karaoke');">2010–2020-е</button>
+        </div>
+        <div class="tv-card">
+          <div class="card-counter">${(s.idx % list.length) + 1} / ${list.length}</div>
+          <div class="card-badge-right">Эпоха: ${item.era}</div>
+          <div class="card-main-text quote">${escapeHtml(item.q)}</div>
+          <div class="answer-box ${s.showAns ? '' : 'hidden'}">🎶 ${escapeHtml(item.a)}</div>
+        </div>
+      `;
+    } else {
+      const list = DATA.neuroSongs;
+      const item = list[s.neuroIdx % list.length];
+      bodyHtml = `
+        <div class="tv-card">
+          <div class="card-counter">${(s.neuroIdx % list.length) + 1} / ${list.length}</div>
+          <div class="card-badge-right">🤖 Канцелярский перевод</div>
+          <div class="card-main-text quote">${escapeHtml(item.q)}</div>
+          <div class="answer-box ${s.showAns ? '' : 'hidden'}">🎵 Оригинал: ${escapeHtml(item.a)}</div>
+        </div>
+      `;
+    }
+
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Режим 1 — продолжите строку из хита своей или чужой эпохи. Режим 2 — угадайте песню, переписанную сухим канцелярским языком!')}
+      <div class="mode-tabs">
+        <button class="mode-tab ${s.tab === 'lines' ? 'active' : ''}" onclick="App.gs.karaoke.tab='lines'; App.gs.karaoke.showAns=false; AudioFX.switchRound(); App.renderGame('karaoke');">🎤 Продолжи строку</button>
+        <button class="mode-tab ${s.tab === 'neuro' ? 'active' : ''}" onclick="App.gs.karaoke.tab='neuro'; App.gs.karaoke.showAns=false; AudioFX.switchRound(); App.renderGame('karaoke');">🤖 Нейро-перевод</button>
+      </div>
+      <div class="game-body">
+        ${bodyHtml}
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Предыдущая</button>
+            <button class="btn btn-gold" onclick="App.revealAnswer()">${s.showAns ? '🙈 Скрыть ответ' : '👁 Показать ответ (Enter)'}</button>
+            <button class="btn" onclick="App.nextCard()">Следующая →</button>
+          </div>
+          ${this.timerWidgetHtml()}
+        </div>
+      </div>
+    `;
+    GameTimer.set(20);
+  },
+
+  /* ---------- 5. CRITIC ---------- */
+  renderCritic(box, meta) {
+    const s = this.gs.critic;
+    const filtered = s.filter === 'all' ? DATA.criticReviews : DATA.criticReviews.filter(x => x.cat.includes(s.filter));
+    const item = filtered[s.idx % filtered.length];
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Буквоед и ворчун оставил отзыв на 1 звезду. Угадайте, какой культовый фильм, мультик или новогоднее блюдо он разнёс!')}
+      <div class="mode-tabs">
+        <button class="mode-tab ${s.filter === 'all' ? 'active' : ''}" onclick="App.gs.critic.filter='all'; App.gs.critic.idx=0; App.gs.critic.showAns=false; App.renderGame('critic');">Все (${DATA.criticReviews.length})</button>
+        <button class="mode-tab ${s.filter === 'Фильм' ? 'active' : ''}" onclick="App.gs.critic.filter='Фильм'; App.gs.critic.idx=0; App.gs.critic.showAns=false; App.renderGame('critic');">🎬 Фильмы</button>
+        <button class="mode-tab ${s.filter === 'Мультик' ? 'active' : ''}" onclick="App.gs.critic.filter='Мультик'; App.gs.critic.idx=0; App.gs.critic.showAns=false; App.renderGame('critic');">🧸 Мультики</button>
+        <button class="mode-tab ${s.filter === 'Блюдо' ? 'active' : ''}" onclick="App.gs.critic.filter='Блюдо'; App.gs.critic.idx=0; App.gs.critic.showAns=false; App.renderGame('critic');">🍽️ Блюда</button>
+      </div>
+      <div class="game-body">
+        <div class="tv-card">
+          <div class="card-counter">${(s.idx % filtered.length) + 1} / ${filtered.length}</div>
+          <div class="card-badge-right">${item.cat}</div>
+          <div style="font-size:38px; letter-spacing:6px; color:var(--gold);">★<span style="opacity:0.22;">★★★★</span></div>
+          <div class="card-main-text quote">${escapeHtml(item.q)}</div>
+          <div class="answer-box ${s.showAns ? '' : 'hidden'}">🏆 ${escapeHtml(item.a)}</div>
+        </div>
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Предыдущий</button>
+            <button class="btn btn-gold" onclick="App.revealAnswer()">${s.showAns ? '🙈 Скрыть ответ' : '👁 Показать ответ (Enter)'}</button>
+            <button class="btn" onclick="App.nextCard()">Следующий →</button>
+          </div>
+          ${this.timerWidgetHtml()}
+        </div>
+      </div>
+    `;
+    GameTimer.set(25);
+  },
+
+  /* ---------- 6. PROMPT / MACRO-ZOOM ---------- */
+  renderPrompt(box, meta) {
+    const answers = ['Кожура мандарина','Киви в разрезе','Ёлочная игрушка','Зубная щётка','Клубника','Теннисный мяч','Нос собаки','Брокколи','Вязаный свитер','Шишка',
+      'Мишура','Проволочка от шампанского','Красная икра','Зёрна граната','Палочки корицы','Снежинка','Сгоревший бенгальский огонь','Лампочка гирлянды','Шоколадная монета в фольге','Холодец'];
+    // новый порядок при каждом запуске
+    const order = answers.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const SEC = 5, total = answers.length;
+    clearInterval(this.photoRun);
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Угадайте, что на фото. На каждый кадр 5 секунд, ответы записывайте на листочке. Старт — Enter.')}
+      <div class="pz" id="pz">
+        <div class="pz-frame" id="pzFrame"><div class="pz-big">❓</div></div>
+        <div class="pz-line"><span id="pzNum">Кадров: ${total}</span><b id="pzTime">${total * SEC} с</b></div>
+        <div class="pz-bar"><div id="pzFill"></div></div>
+        <button class="btn btn-gold btn-lg" id="pzStart">▶ Старт (Enter)</button>
+      </div>`;
+    const $ = id => document.getElementById(id);
+    const photo = (i, cls) => `<img class="${cls}" src="photos/${i + 1}.jpg" alt="" onerror="this.outerHTML='<div class=pz-miss>photos/${i + 1}.jpg</div>'">`;
+    const root = $('pz');
+    const head = [...root.parentNode.children].filter(e => e !== root);
+    const fit = () => {
+      const f = $('pzFrame'); if (!f || !f.isConnected) return;
+      document.getElementById('stage').scrollTop = 0;
+      f.style.height = Math.max(240, window.innerHeight - f.getBoundingClientRect().top - (this.photoLive ? 140 : 210)) + 'px';
+    };
+    this.photoLive = false;
+    requestAnimationFrame(fit);
+    window.onresize = fit;
+    const finish = () => {
+      head.forEach(e => e.style.display = '');
+      root.innerHTML = `<div class="pz-end">🎉 Конец! 🎉</div>`;
+      AudioFX.fanfare();
+      this.photoRun = setTimeout(() => {
+        if (!root.isConnected) return;
+        head.forEach(e => e.style.display = 'none');
+        root.innerHTML = `<h2>Ответы</h2><div class="pz-grid">${order.map((n, i) =>
+          `<figure style="animation-delay:${i * .1}s">${photo(n, '')}<figcaption>${i + 1}. ${answers[n]}</figcaption></figure>`).join('')}</div>
+          <button class="btn btn-gold" onclick="App.renderGame('prompt')">↻ Играть заново</button>`;
+        document.getElementById('stage').scrollTop = 0;
+      }, 2500);
+    };
+    $('pzStart').onclick = () => {
+      $('pzStart').remove();
+      head.forEach(e => e.style.display = 'none');
+      this.photoLive = true;
+      fit();
+      let t = 0, shown = -1;
+      const tick = () => {
+        if (!root.isConnected || this.currentScreen !== 'game' || this.currentGameId !== 'prompt') return clearInterval(this.photoRun);
+        if (t >= total * SEC) { clearInterval(this.photoRun); return finish(); }
+        const i = Math.floor(t / SEC);
+        if (i !== shown) {
+          shown = i;
+          $('pzFrame').innerHTML = photo(order[i], 'pz-zoom');
+          $('pzNum').textContent = `Кадр ${i + 1} из ${total}`;
+          AudioFX.switchRound();
+        }
+        $('pzTime').textContent = `${Math.ceil(total * SEC - t)} с`;
+        $('pzFill').style.width = (t / (total * SEC) * 100) + '%';
+        t += 0.25;
+      };
+      tick();
+      this.photoRun = setInterval(tick, 250);
+    };
+  },
+
+  setPromptZoom(val) {
+    this.gs.prompt.zoom = Number(val);
+    const img = document.getElementById('promptImg');
+    if (img) img.style.transform = `scale(${this.gs.prompt.zoom})`;
+    const lbl = document.getElementById('zoomLabel');
+    if (lbl) lbl.textContent = Math.round(this.gs.prompt.zoom * 100) + '%';
+  },
+
+  handleFileDrop(e, target) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('dragover');
+    if (e.dataTransfer?.files?.length) this.loadFiles(e.dataTransfer.files, target);
+  },
+
+  handleFileInput(e, target) {
+    if (e.target.files?.length) this.loadFiles(e.target.files, target);
+  },
+
+  loadFiles(files, target) {
+    const arr = Array.from(files).filter(f => f.type.startsWith('image/'));
+    if (!arr.length) return this.toast('Выберите файлы изображений (JPG, PNG, WEBP)');
+    arr.forEach(f => this.gs[target].images.push({ name: f.name, url: URL.createObjectURL(f) }));
+    this.gs[target].imgIdx = this.gs[target].images.length - 1;
+    AudioFX.switchRound();
+    this.renderGame(target);
+  },
+
+  clearImages(target) {
+    this.gs[target].images.forEach(im => URL.revokeObjectURL(im.url));
+    this.gs[target].images = [];
+    this.gs[target].imgIdx = 0;
+    this.renderGame(target);
+  },
+
+  /* ---------- 7. DRONE ---------- */
+  renderDrone(box, meta) {
+    const s = this.gs.drone;
+    if (!s.words) this.shuffleDroneWords(false);
+    const totalSec = (s.elapsedMs / 1000 + s.penalties * 5).toFixed(2);
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, '«Дрон» с завязанными глазами должен дойти до мандарина. Диспетчер в кресле управляет голосом только кодовыми словами с экрана!')}
+      <div class="game-body" style="align-items:center;">
+        <div class="forbidden-bar">🚫 ЗАПРЕЩЕНЫ СЛОВА: «лево», «право», «вперёд», «назад», «стоп», «туда/сюда»!</div>
+        <div class="drone-grid">
+          <div class="drone-word-card"><div class="drone-cmd">⬆️ Вперёд <span class="drone-arrow">=</span></div><div class="drone-code">${s.words[0]}</div></div>
+          <div class="drone-word-card"><div class="drone-cmd">🛑 Стоп <span class="drone-arrow">=</span></div><div class="drone-code">${s.words[1]}</div></div>
+          <div class="drone-word-card"><div class="drone-cmd">➡️ Вправо <span class="drone-arrow">=</span></div><div class="drone-code">${s.words[2]}</div></div>
+          <div class="drone-word-card"><div class="drone-cmd">⬅️ Влево <span class="drone-arrow">=</span></div><div class="drone-code">${s.words[3]}</div></div>
+        </div>
+        <div class="tv-card" style="min-height:190px; width:100%; max-width:1260px; flex-direction:row; justify-content:space-around; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:15px; color:var(--ink-muted); letter-spacing:0.14em; text-transform:uppercase; font-weight:700;">Время (с учётом штрафов)</div>
+            <div id="droneWatchVal" style="font-size:clamp(54px,5.6vw,92px); font-weight:900; color:var(--crimson); font-variant-numeric:tabular-nums;">${totalSec} с</div>
+            <div id="dronePenaltyInfo" style="font-size:17px; color:var(--crimson-deep); font-weight:700;">${s.penalties > 0 ? `Штрафы: ${s.penalties} × +5 сек = +${s.penalties * 5} сек` : 'Без штрафов'}</div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+            <button class="btn btn-gold btn-lg" id="droneStartBtn" onclick="App.toggleDroneWatch()">${s.running ? '⏸ Стоп' : '▶ Старт'}</button>
+            <button class="btn btn-crimson btn-lg" onclick="App.addDronePenalty()">💥 +5 сек (препятствие)</button>
+            <button class="btn btn-lg" onclick="App.resetDroneWatch()">↺ Сброс</button>
+          </div>
+        </div>
+        <div class="game-controls-bar" style="width:100%; max-width:1260px;">
+          <button class="btn btn-pine btn-lg" onclick="App.shuffleDroneWords(true)">🔀 Перемешать кодовые слова</button>
+          <div style="font-size:17px; color:var(--ink-muted); font-weight:600;">Совет: за каждое запретное слово тоже накидывайте +5 сек!</div>
+        </div>
+      </div>
+    `;
+  },
+
+  shuffleDroneWords(rerender = true) {
+    this.gs.drone.words = shuffle([...DATA.droneVocab]).slice(0, 4);
+    if (rerender) { AudioFX.switchRound(); this.renderGame('drone'); }
+  },
+
+  toggleDroneWatch() {
+    const s = this.gs.drone;
+    if (s.running) {
+      this.stopDroneWatch();
+      AudioFX.chime();
+    } else {
+      s.running = true;
+      s.startTs = performance.now() - s.elapsedMs;
+      s.interval = setInterval(() => {
+        s.elapsedMs = performance.now() - s.startTs;
+        const el = document.getElementById('droneWatchVal');
+        if (el) el.textContent = (s.elapsedMs / 1000 + s.penalties * 5).toFixed(2) + ' с';
+      }, 40);
+      AudioFX.switchRound();
+    }
+    const btn = document.getElementById('droneStartBtn');
+    if (btn) btn.textContent = s.running ? '⏸ Стоп' : '▶ Старт';
+  },
+
+  stopDroneWatch() {
+    this.gs.drone.running = false;
+    clearInterval(this.gs.drone.interval);
+    this.gs.drone.interval = null;
+  },
+
+  resetDroneWatch() {
+    this.stopDroneWatch();
+    this.gs.drone.elapsedMs = 0;
+    this.gs.drone.penalties = 0;
+    this.renderGame('drone');
+  },
+
+  addDronePenalty() {
+    this.gs.drone.penalties++;
+    AudioFX.buzzer();
+    const el = document.getElementById('droneWatchVal');
+    if (el) el.textContent = (this.gs.drone.elapsedMs / 1000 + this.gs.drone.penalties * 5).toFixed(2) + ' с';
+    const info = document.getElementById('dronePenaltyInfo');
+    if (info) info.textContent = `Штрафы: ${this.gs.drone.penalties} × +5 сек = +${this.gs.drone.penalties * 5} сек`;
+  },
+
+  /* ---------- 8. FRAME RECONSTRUCTION (local img/1.jpg..10.jpg, no upload UI; 1-min countdown on 3-2-1-ФОТО!) ---------- */
+  renderFrame(box, meta) {
+    const s = this.gs.frame;
+    const total = DATA.frameScenarios.length;
+    const cardNum = (s.idx % total) + 1;
+    const item = DATA.frameScenarios[cardNum - 1];
+    const imgSrc = `img/${cardNum}.jpg`;
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Нажмите «3-2-1-ФОТО!» — запустится отсчёт 1 минута на подготовку. На последних секундах прозвучит 3-2-1, сработает вспышка и звук затвора!')}
+      <div class="game-body">
+        <div class="media-split">
+          <div class="tv-card">
+            <div class="card-counter">КАДР ${cardNum} / ${total}</div>
+            <div class="card-main-text" style="font-size:clamp(30px,3vw,50px); color:var(--crimson);">${escapeHtml(item.title)}</div>
+            <div class="card-sub-text">${escapeHtml(item.desc)}</div>
+            <button class="btn btn-gold btn-xl" style="margin-top:10px;" onclick="App.startPhotoCountdown()">📸 3-2-1-ФОТО! (1 мин)</button>
+          </div>
+          <div class="drop-zone" style="cursor:default; padding:14px;">
+            <img src="${imgSrc}" alt="${escapeHtml(item.title)}" style="width:100%; height:100%; max-height:460px; object-fit:contain; border-radius:18px;" />
+          </div>
+        </div>
+        <div class="game-controls-bar">
+          <div class="nav-group">
+            <button class="btn" onclick="App.prevCard()">← Пред. сцена</button>
+            <button class="btn" onclick="App.nextCard()">След. сцена →</button>
+          </div>
+          <div style="font-size:16px; color:var(--ink-muted); font-weight:700;">⏱ Отсчёт 1:00 запускается по кнопке «3-2-1-ФОТО!»</div>
+        </div>
+      </div>
+    `;
+  },
+
+  startPhotoCountdown() {
+    this.cancelPhotoCountdown();
+    const ov = document.getElementById('photoCountdown');
+    const sub = document.getElementById('photoCountdownSub');
+    const num = document.getElementById('photoCountdownNum');
+    const snapBtn = document.getElementById('photoSnapNowBtn');
+    this.photoLeft = 60;
+    ov.classList.add('active');
+    if (snapBtn) snapBtn.style.display = 'inline-flex';
+    this.renderPhotoTick(sub, num);
+    AudioFX.switchRound();
+
+    this.photoInt = setInterval(() => {
+      this.photoLeft--;
+      if (this.photoLeft > 0) {
+        this.renderPhotoTick(sub, num);
+        if (this.photoLeft <= 5) AudioFX.tick();
+      } else {
+        this.cancelPhotoCountdown();
+        AudioFX.shutter();
+        const flash = document.getElementById('flashOverlay');
+        flash.classList.add('active');
+        setTimeout(() => flash.classList.remove('active'), 190);
+        this.toast('📸 Щёлк! Шедевр в архив!');
+      }
+    }, 1000);
+  },
+
+  renderPhotoTick(sub, num) {
+    if (this.photoLeft <= 3) {
+      sub.textContent = 'ЗАМРИТЕ В ПОЗЕ!';
+      num.textContent = this.photoLeft;
+      num.classList.remove('final3');
+      void num.offsetWidth;
+      num.classList.add('final3');
+      const snapBtn = document.getElementById('photoSnapNowBtn');
+      if (snapBtn) snapBtn.style.display = 'none';
+    } else {
+      sub.textContent = 'ГОТОВЬТЕ ПОЗУ И РЕКВИЗИТ!';
+      const m = Math.floor(this.photoLeft / 60);
+      const s = this.photoLeft % 60;
+      num.textContent = `${m}:${pad2(s)}`;
+      num.classList.remove('final3');
+    }
+  },
+
+  photoJumpToFinal() {
+    if (!this.photoInt || this.photoLeft <= 3) return;
+    this.photoLeft = 3;
+    const sub = document.getElementById('photoCountdownSub');
+    const num = document.getElementById('photoCountdownNum');
+    this.renderPhotoTick(sub, num);
+    AudioFX.tick();
+  },
+
+  cancelPhotoCountdown() {
+    clearInterval(this.photoInt);
+    this.photoInt = null;
+    const ov = document.getElementById('photoCountdown');
+    if (ov) ov.classList.remove('active');
+  },
+
+  /* ---------- 9. CATCH 20.27 ---------- */
+  renderCatch(box, meta) {
+    const s = this.gs.catch;
+    const sorted = [...State.catchRecords].sort((a, b) => a.diff - b.diff);
+    let centerHtml = '';
+    if (s.phase === 'idle') {
+      centerHtml = `
+        <div class="catch-display">00.00</div>
+        <div class="card-sub-text">После старта секундомер виден ровно <strong>3 секунды</strong>, затем цифры скроются. Нажмите <strong>ПРОБЕЛ</strong> или кнопку <strong>СТОП</strong> ровно на <strong>20.27</strong>!</div>
+        <button class="btn btn-gold btn-xl" onclick="App.catchStart()">▶ СТАРТ</button>
+      `;
+    } else if (s.phase === 'running') {
+      centerHtml = `
+        <div id="catchLiveArea" class="catch-display">00.00</div>
+        <button class="btn btn-crimson btn-xl" style="min-width:300px;" onclick="App.catchStop()">⏹ СТОП (ПРОБЕЛ)</button>
+      `;
+    } else {
+      const r = s.lastResult;
+      const isJackpot = r.diff <= 0.15;
+      centerHtml = `
+        <div class="catch-display" style="color:${isJackpot ? 'var(--pine)' : 'var(--crimson)'};">${r.val.toFixed(2)}</div>
+        <div class="result-banner ${isJackpot ? 'jackpot' : ''}">
+          ${isJackpot ? '🎉 СНАЙПЕР ГОДА! ' : ''}Погрешность: <strong>±${r.diff.toFixed(2)} сек</strong> (${r.val >= 20.27 ? 'позже' : 'раньше'})
+        </div>
+        <form class="inline-form" onsubmit="event.preventDefault(); App.saveCatchRecord();">
+          <input class="tv-input" id="catchPlayerName" placeholder="Имя игрока..." autocomplete="off" />
+          <button type="submit" class="btn btn-pine btn-lg">💾 В таблицу лидеров</button>
+        </form>
+        <button class="btn btn-gold btn-lg" onclick="App.catchStart()">↺ Следующая попытка</button>
+      `;
+    }
+
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Интерактивное испытание чувства времени. Кто из игроков ближе всех к заветным 20.27 сек?')}
+      <div class="catch-stage">
+        <div class="tv-card" style="gap:24px;">${centerHtml}</div>
+        <div class="board-panel">
+          <h3><span>🏆 Лидеры «20.27»</span>
+            ${sorted.length ? `<button class="btn btn-danger btn-sm" onclick="App.clearCatchRecords()">Очистить</button>` : ''}
+          </h3>
+          <div class="board-list">
+            ${sorted.length
+              ? sorted.map((r, i) => `
+                  <div class="board-item ${i === 0 ? 'top1' : ''}">
+                    <span class="board-rank">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</span>
+                    <span class="board-name">${escapeHtml(r.name)}</span>
+                    <span class="board-val">${r.val.toFixed(2)}с</span>
+                    <span class="board-diff">±${r.diff.toFixed(2)}</span>
+                  </div>`).join('')
+              : `<div style="color:var(--ink-dim); font-size:18px; padding:16px 0;">Пока никто не рискнул. Будьте первым!</div>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  catchStart() {
+    this.stopCatchLoop();
+    const s = this.gs.catch;
+    s.phase = 'running';
+    s.startTs = performance.now();
+    s.elapsedMs = 0;
+    AudioFX.switchRound();
+    this.renderGame('catch');
+    let hidden = false;
+    const loop = () => {
+      if (s.phase !== 'running') return;
+      s.elapsedMs = performance.now() - s.startTs;
+      const sec = s.elapsedMs / 1000;
+      const area = document.getElementById('catchLiveArea');
+      if (area) {
+        if (sec < 3) {
+          area.textContent = sec.toFixed(2).padStart(5, '0');
+        } else if (!hidden) {
+          hidden = true;
+          AudioFX.tick();
+          area.outerHTML = `
+            <div id="catchLiveArea" class="catch-mystery">
+              <div class="mystery-orb">?</div>
+              <div class="card-sub-text">Считайте про себя до <strong>20.27</strong>…</div>
+            </div>
+          `;
+        }
+      }
+      s.raf = requestAnimationFrame(loop);
+    };
+    s.raf = requestAnimationFrame(loop);
+  },
+
+  catchStop() {
+    const s = this.gs.catch;
+    if (s.phase !== 'running') return;
+    this.stopCatchLoop();
+    const val = Math.round((s.elapsedMs / 1000) * 100) / 100;
+    const diff = Math.round(Math.abs(val - 20.27) * 100) / 100;
+    s.phase = 'result';
+    s.lastResult = { val, diff };
+    if (diff <= 0.25) {
+      AudioFX.fanfare();
+      this.fireworks('burst');
+    } else AudioFX.chime();
+    this.renderGame('catch');
+    setTimeout(() => document.getElementById('catchPlayerName')?.focus(), 80);
+  },
+
+  stopCatchLoop() {
+    if (this.gs.catch.raf) cancelAnimationFrame(this.gs.catch.raf);
+    this.gs.catch.raf = null;
+  },
+
+  saveCatchRecord() {
+    const name = document.getElementById('catchPlayerName')?.value.trim() || 'Гость';
+    if (!this.gs.catch.lastResult) return;
+    State.catchRecords.push({ name, val: this.gs.catch.lastResult.val, diff: this.gs.catch.lastResult.diff });
+    saveState();
+    this.gs.catch.phase = 'idle';
+    this.gs.catch.lastResult = null;
+    AudioFX.switchRound();
+    this.renderGame('catch');
+  },
+
+  clearCatchRecords() { State.catchRecords = []; saveState(); this.renderGame('catch'); },
+
+  /* ---------- 10. POINT OF NO RETURN ---------- */
+  renderCup(box, meta) {
+    const sorted = [...State.cupRecords].sort((a, b) => b.cm - a.cm);
+    box.innerHTML = `
+      ${this.gameHeaderHtml(meta, 'Поставьте стаканчик как можно дальше за линию, не касаясь самой линии и пола за ней. Судьи следят за точностью!')}
+      <div class="catch-stage">
+        <div class="tv-card" id="cupControlCard" style="gap:24px;">
+          <div style="font-size:66px;">🥤📏</div>
+          <div class="card-main-text quote">Правила просты: вытянитесь, удержите баланс и поставьте стаканчик дальше текущего лидера!</div>
+          <form class="inline-form" onsubmit="event.preventDefault(); App.addCupRecord();">
+            <input class="tv-input" id="cupName" placeholder="Имя участника" autocomplete="off" />
+            <input class="tv-input" id="cupCm" type="number" step="0.5" min="1" max="500" placeholder="Дистанция (см)" style="max-width:210px;" />
+            <button type="submit" class="btn btn-gold btn-lg">➕ Записать</button>
+          </form>
+          <button class="btn btn-crimson btn-lg" onclick="App.cupDisqualify()">🚨 Заступ / Дисквалификация!</button>
+        </div>
+
+        <div class="board-panel">
+          <h3><span>🏆 Рекорды вечера (см)</span>
+            ${sorted.length ? `<button class="btn btn-danger btn-sm" onclick="App.clearCupRecords()">Очистить</button>` : ''}
+          </h3>
+          <div class="board-list">
+            ${sorted.length
+              ? sorted.map((r, i) => `
+                  <div class="board-item ${i === 0 ? 'top1' : ''}">
+                    <span class="board-rank">${i === 0 ? '👑' : i + 1}</span>
+                    <span class="board-name">${escapeHtml(r.name)}</span>
+                    <span class="board-val">${r.cm} см</span>
+                    <button class="btn btn-sm" style="padding:4px 8px;" onclick="App.removeCupRecord(${State.cupRecords.indexOf(r)})">✕</button>
+                  </div>`).join('')
+              : `<div style="color:var(--ink-dim); font-size:18px; padding:16px 0;">Первый замер ждёт своего героя!</div>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  addCupRecord() {
+    const name = document.getElementById('cupName')?.value.trim() || 'Гость';
+    const cm = parseFloat(document.getElementById('cupCm')?.value);
+    if (isNaN(cm) || cm <= 0) return this.toast('Введите дистанцию в сантиметрах!');
+    const prevBest = State.cupRecords.length ? Math.max(...State.cupRecords.map(r => r.cm)) : 0;
+    State.cupRecords.push({ name, cm });
+    saveState();
+    if (cm > prevBest) {
+      AudioFX.fanfare();
+      this.fireworks('burst');
+      this.toast(`👑 НОВЫЙ РЕКОРД ВЕЧЕРА: ${name} — ${cm} см!`);
+    } else AudioFX.switchRound();
+    this.renderGame('cup');
+  },
+
+  removeCupRecord(origIdx) {
+    if (origIdx >= 0) { State.cupRecords.splice(origIdx, 1); saveState(); this.renderGame('cup'); }
+  },
+
+  clearCupRecords() { State.cupRecords = []; saveState(); this.renderGame('cup'); },
+
+  cupDisqualify() {
+    AudioFX.buzzer();
+    const card = document.getElementById('cupControlCard');
+    if (card) {
+      card.classList.remove('disq-flash');
+      void card.offsetWidth;
+      card.classList.add('disq-flash');
+    }
+    this.toast('🚨 ЗАСТУП! Судьи машут красным флажком!');
+  },
+
+  /* =====================================================================
+     CARD NAVIGATION & REVEAL
+     ===================================================================== */
+  revealAnswer() {
+    const g = this.currentGameId;
+    if (g === 'slang') this.gs.slang.showAns = !this.gs.slang.showAns;
+    else if (g === 'karaoke') this.gs.karaoke.showAns = !this.gs.karaoke.showAns;
+    else if (g === 'critic') this.gs.critic.showAns = !this.gs.critic.showAns;
+    else return;
+    AudioFX.switchRound();
+    this.renderGame(g);
+  },
+
+  stepCard(delta) {
+    const g = this.currentGameId;
+    if (!g) return;
+    if (g === 'slang') {
+      const len = this.gs.slang.mode === 'modern' ? DATA.slangModern.length : DATA.slangRetro.length;
+      this.gs.slang.idx = (this.gs.slang.idx + delta + len) % len;
+      this.gs.slang.showAns = false;
+    } else if (g === 'court') {
+      const len = DATA.courtCases.length;
+      this.gs.court.idx = (this.gs.court.idx + delta + len) % len;
+      this.gs.court.clues = [null, null, null];
+    } else if (g === 'temp') {
+      this.gs.temp.idx = (this.gs.temp.idx + delta + DATA.tempQuestions.length) % DATA.tempQuestions.length;
+    } else if (g === 'karaoke') {
+      if (this.gs.karaoke.tab === 'lines') {
+        const len = DATA.karaokeLines[this.gs.karaoke.era].length;
+        this.gs.karaoke.idx = (this.gs.karaoke.idx + delta + len) % len;
+      } else {
+        this.gs.karaoke.neuroIdx = (this.gs.karaoke.neuroIdx + delta + DATA.neuroSongs.length) % DATA.neuroSongs.length;
+      }
+      this.gs.karaoke.showAns = false;
+    } else if (g === 'critic') {
+      const s = this.gs.critic;
+      const len = s.filter === 'all' ? DATA.criticReviews.length : DATA.criticReviews.filter(x => x.cat.includes(s.filter)).length;
+      s.idx = (s.idx + delta + len) % len;
+      s.showAns = false;
+    } else if (g === 'prompt') {
+      this.gs.prompt.idx = (this.gs.prompt.idx + delta + DATA.promptCaptions.length) % DATA.promptCaptions.length;
+    } else if (g === 'frame') {
+      this.gs.frame.idx = (this.gs.frame.idx + delta + DATA.frameScenarios.length) % DATA.frameScenarios.length;
+    } else return;
+    AudioFX.switchRound();
+    this.renderGame(g);
+  },
+
+  nextCard() { this.stepCard(1); },
+  prevCard() { this.stepCard(-1); },
+
+  bindKeys() {
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      const typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+
+      if (e.key === 'Escape') {
+        if (document.getElementById('photoCountdown').classList.contains('active')) {
+          this.cancelPhotoCountdown();
+          return;
+        }
+        if (document.getElementById('confirmModal').classList.contains('open')) {
+          this.closeConfirm();
+          return;
+        }
+        if (this.currentScreen !== 'menu') this.go('menu');
+        return;
+      }
+
+      if (typing) return;
+
+      if (e.code === 'KeyP') {
+        e.preventDefault();
+        this.go(this.currentScreen === 'pause' ? 'menu' : 'pause');
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (this.currentScreen === 'game') {
+          if (this.currentGameId === 'catch') {
+            if (this.gs.catch.phase === 'running') this.catchStop();
+            else if (this.gs.catch.phase === 'idle') this.catchStart();
+          } else if (this.currentGameId === 'drone') {
+            this.toggleDroneWatch();
+          } else if (document.getElementById('activeTimerVal')) {
+            GameTimer.toggle();
+          }
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        if (this.currentScreen === 'pause') PauseUI.nextNews();
+        else if (this.currentScreen === 'game') this.nextCard();
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        if (this.currentScreen === 'game') this.prevCard();
+        return;
+      }
+
+      if (e.key === 'Enter') {
+        if (this.currentScreen === 'game' && ['slang', 'karaoke', 'critic'].includes(this.currentGameId)) {
+          e.preventDefault();
+          this.revealAnswer();
+        }
+      }
+    });
+  }
+};
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+<script>
+// волна от точки нажатия
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.btn,.mode-tab'); if(!b)return;
+  var r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2, w=document.createElement('span');
+  w.className='ripple';
+  w.style.cssText='width:'+d+'px;height:'+d+'px;left:'+((e.clientX?e.clientX-r.left:r.width/2)-d/2)+'px;top:'+((e.clientY?e.clientY-r.top:r.height/2)-d/2)+'px';
+  b.appendChild(w); setTimeout(function(){w.remove()},600);
+},true);
+</script>
+<style>
+/* ===== Гонка команд ===== */
+.race{--c:#B3192B;background:rgba(255,255,255,.85);border-radius:18px;padding:10px 12px;margin-bottom:10px;cursor:pointer;box-shadow:0 4px 14px rgba(54,11,16,.08)}
+.race:focus-visible{outline:4px solid #F5BE3C}
+.race-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#360B10}
+.race-score{font-size:30px;color:var(--c)}
+.race-track{position:relative;height:36px;margin-right:4px}
+.race-track:before,.race-fill{content:"";position:absolute;left:0;top:15px;height:8px;border-radius:8px}
+.race-track:before{right:0;background:rgba(54,11,16,.1)}
+.race-fill{background:var(--c);transition:width .7s cubic-bezier(.34,1.4,.64,1)}
+.race-goat{position:absolute;top:2px;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--c);box-sizing:border-box;display:grid;place-items:center;font-size:19px;transition:left .7s cubic-bezier(.34,1.4,.64,1)}
+.race.hop .race-goat{animation:hop .7s}
+@keyframes hop{35%{transform:translateY(-12px) rotate(-10deg)}70%{transform:translateY(0) rotate(6deg)}}
+.race-controls{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
+.race.open .race-controls{display:flex}
+.race-controls .btn{flex:1;padding:8px}
+.race-controls input{width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid #ddb}
+</style>
+<script>
+(function(){
+  var openId=null, last={}, colors=['#B3192B','#1F7454','#D98E04','#2B5FAD','#7B3FA0'];
+  App.renderScoreboard=function(){
+    var list=document.getElementById('teamsList');
+    var goal=Math.max(20,...State.teams.map(function(t){return t.score}));
+    var ids=State.teams.map(function(t){return t.id}).join();
+    if(list.dataset.ids!==ids){
+      list.dataset.ids=ids;
+      list.innerHTML=State.teams.map(function(t,i){var a="'"+t.id+"'";return '<div class="race" tabindex="0" data-id="'+t.id+'" style="--c:'+colors[i%5]+'">'+
+        '<div class="race-head"><span class="race-name"></span><span class="race-score"></span></div>'+
+        '<div class="race-track"><div class="race-fill"></div><div class="race-goat">🐐</div></div>'+
+        '<div class="race-controls"><input aria-label="Название команды" onchange="App.renameTeam('+a+',this.value)">'+
+        '<button class="btn btn-danger btn-sm" onclick="App.addScore('+a+',-1)">−1</button>'+
+        '<button class="btn btn-pine btn-sm" onclick="App.addScore('+a+',1)">+1</button>'+
+        '<button class="btn btn-gold btn-sm" onclick="App.addScore('+a+',5)">+5</button>'+
+        (State.teams.length>1?'<button class="btn btn-sm" title="Удалить команду" onclick="App.delTeam('+a+')">🗑</button>':'')+'</div></div>'}).join('');
+    }
+    var best=Math.max(...State.teams.map(function(t){return t.score}));
+    State.teams.forEach(function(t,i){
+      var el=list.children[i], pc=t.score/goal;
+      el.classList.toggle('open',openId===t.id);
+      el.querySelector('.race-name').textContent=(best>0&&t.score===best?'👑 ':'')+t.name;
+      el.querySelector('input').value=t.name;
+      el.querySelector('.race-score').textContent=t.score;
+      requestAnimationFrame(function(){
+        el.querySelector('.race-fill').style.width=(pc*100)+'%';
+        el.querySelector('.race-goat').style.left='calc('+(pc*100)+'% - '+(pc*34)+'px)';
+      });
+      if(t.id in last&&t.score>last[t.id]){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');}
+      last[t.id]=t.score;
+    });
+  };
+  var list=document.getElementById('teamsList');
+  function toggle(e){
+    var r=e.target.closest('.race'); if(!r||e.target.closest('.race-controls'))return;
+    openId=openId===r.dataset.id?null:r.dataset.id; App.renderScoreboard();
+  }
+  list.addEventListener('click',toggle);
+  list.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('race')){e.preventDefault();e.stopPropagation();toggle(e);}
+  });
+  list.innerHTML=''; delete list.dataset.ids; App.renderScoreboard();
+})();
+</script>
+<style>
+.pz{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;text-align:center}
+.pz-frame{width:100%;height:50vh;border-radius:28px;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(54,11,16,.18)}
+.pz-zoom{width:100%;height:100%;object-fit:cover;transform:scale(3.5)}
+.pz-big{font-size:110px}
+.pz-line{display:flex;gap:28px;align-items:baseline;font-size:24px;font-weight:700}
+.pz-line b{font-size:44px;color:#B3192B}
+.pz-bar{width:100%;height:10px;border-radius:9px;background:rgba(54,11,16,.12);overflow:hidden}
+.pz-bar div{height:100%;width:0;background:#B3192B;transition:width .25s linear}
+.pz-end{font-size:72px;font-weight:900;color:#B3192B;padding:120px 0;animation:pzpop 1s cubic-bezier(.34,1.8,.64,1)}
+.pz-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%}
+.pz-grid figure{margin:0;background:#fff;border-radius:16px;padding:8px;animation:pzpop .6s both}
+.pz-grid img,.pz-miss{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:grid;place-items:center}
+.pz-grid figcaption{font-weight:800;padding-top:6px}
+@keyframes pzpop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+/* ответы помещаются на один экран */
+.pz h2{margin:0;font-size:3vh}
+.pz-grid{gap:1vh}
+.pz-grid figure{padding:.6vh;min-width:0}
+.pz-grid img,.pz-grid .pz-miss{aspect-ratio:auto;height:calc((100vh - 73px)/4 - 11.5vh)}
+.pz-grid figcaption{padding-top:.4vh;font-size:max(12px,1.8vh);line-height:1.15}
+</style>
+<script>
+window.addEventListener('keydown',function(e){
+  var b=document.getElementById('pzStart');
+  if(e.key!=='Enter'||App.currentGameId!=='prompt'||App.currentScreen!=='game'||!document.getElementById('pz'))return;
+  if(e.target.tagName==='INPUT'||e.target.closest&&e.target.closest('.race,.score-drawer'))return;
+  if(b){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)b.click();}
+},true);
+</script>
+</body>
+</html>
